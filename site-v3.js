@@ -12,7 +12,7 @@ nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classLi
 let soundOn=false,audioCtx=null;try{soundOn=localStorage.getItem('gasmp-v3-sound')==='on';}catch(_){}
 const soundButton=$('#soundToggle');
 function tone(){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=580;g.gain.setValueAtTime(.017,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.04);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.04);}catch(_){}}
-function setSound(v){soundOn=!!v;try{localStorage.setItem('gasmp-v3-sound',soundOn?'on':'off');}catch(_){}soundButton?.setAttribute('aria-pressed',String(soundOn));if(soundButton)soundButton.textContent=soundOn?'♫':'♪';if(soundOn)tone();}
+function setSound(v){soundOn=!!v;try{localStorage.setItem('gasmp-v3-sound',soundOn?'on':'off');}catch(_){}soundButton?.setAttribute('aria-pressed',String(soundOn));if(soundButton)soundButton.textContent=soundOn?'♫':'♪';}
 setSound(soundOn);soundButton?.addEventListener('click',()=>setSound(!soundOn));
 document.addEventListener('click',e=>{if(e.target.closest('button,a'))tone();},{passive:true});
 
@@ -74,7 +74,7 @@ async function checkAccount(){
   const r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'});const data=await r.json();if(!data.user)return;
   const u=data.user,login=$('#loginButton'),signup=$('#signupButton'),profile=$('#profileShortcut');
   if(login)login.hidden=true;
-  if(signup){signup.textContent='My profile';signup.addEventListener('click',()=>location.href='/profile',{once:true});}
+  if(signup){signup.textContent='My profile';signup.removeAttribute('data-auth-open');signup.addEventListener('click',()=>location.href='/profile',{once:true});}
   if(profile){profile.hidden=false;profile.textContent='Hi, '+(u.display_name||u.username);}
   const view=$('#profileView');
   if(view){
