@@ -1,0 +1,19 @@
+GASMP NEXUS UPGRADE — INSTALL NOTES
+
+1) WEBSITE
+- Extract GASMP-Nexus-Upgrade.zip.
+- Upload the CONTENTS of the extracted folder to Cloudflare Pages so index.html, css/, js/, assets/, functions/, migrations/ and the Pages configuration are at the deployment root.
+- Do not upload only the HTML files; the previous stylesheet issue happens if css/ and js/ are omitted.
+- This source package has not been deployed to your live Cloudflare project.
+
+2) ITEMSADDER MODEL PATCH (SEPARATE ZIP)
+- Back up plugins/ItemsAdder/contents/gasmp first.
+- Use GASMP-ItemsAdder-Model-Upgrade.zip separately from the website ZIP.
+- Replace/merge the included itemsadder/contents/gasmp folder into plugins/ItemsAdder/contents/gasmp.
+- Run /iareload, then /iazip, and apply the newly generated resource pack.
+- Test several hats, wings, accessories, furniture models, crates and keys in a staging world before making it the live pack.
+- This update changes models only; it does not modify crate reward pools, prices, permissions, lore or item IDs.
+
+3) AFTER DEPLOYMENT
+- Hard refresh the website once (Ctrl+F5) to load the new CSS/JS.
+- Test the first-visit tour, sound toggle, Copy IP, crate search, cosmetics filters and both guide videos.
