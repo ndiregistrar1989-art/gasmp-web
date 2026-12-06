@@ -1,0 +1,45 @@
+name: GASMP website quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check front-end JavaScript syntax
+        run: node --check site-v3.js
+      - name: Verify all dedicated pages exist
+        run: |
+          set -euo pipefail
+          for page in index.html play.html ranks.html store.html tutorial.html community.html staff.html profile.html; do
+            test -s "$page"
+          done
+      - name: Verify custom images and tutorial media
+        run: |
+          set -euo pipefail
+          test -s assets/gasmp-hero.webp
+          test -s assets/gasmp-market.webp
+          test -s recovery/legacy/GASMP-Website-Repo/assets/tutorials/gasmp-join-guide.mp4
+          test -s recovery/legacy/GASMP-Website-Repo/assets/tutorials/gasmp-skin-guide.mp4
+      - name: Verify routing and protected Arena integration
+        run: |
+          set -euo pipefail
+          grep -q 'from = "/api/\*"' netlify.toml
+          grep -q 'from = "/overlay/\*"' netlify.toml
+          grep -q 'from = "/profile"' netlify.toml
+          test -s netlify/functions/arena.mts
+          test -s netlify/functions/assistant.mts
