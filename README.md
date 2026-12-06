@@ -28,3 +28,13 @@ Existing accounts, ranks, MMR, match history, points, inventory, staff queues, l
 5. Verify the homepage, `/arena`, registration/login, a profile, and the API proxy on a deploy before attaching the final custom domain.
 
 Do not remove the `/api/*` or `/overlay/*` proxy routes until the Arena API and its session handling have been migrated to a same-origin backend. Changing the Netlify hostname can require users to sign in again, but does not delete their existing Arena data. No production deploy or live end-to-end verification is claimed until Netlify publishes this repository.
+
+
+## Front-end redesign
+
+The public homepage now uses the recovered GASMP Minecraft artwork and model previews with a violet / cyan visual system, animated sections, mobile navigation, optional interface tones, and per-device accent palettes. New tutorial content uses the archived join video and browser text-to-speech narration.
+
+- Sign-in and registration use the existing Arena `/api/login` and `/api/register` endpoints; no second account store is created.
+- Player profile and staff portal links lead to the existing protected Arena account and staff experiences.
+- The floating GASMP Helper provides verified FAQ answers without any external key. To enable flexible AI responses, set `OPENAI_API_KEY` as a secret Netlify site environment variable with the **Functions** scope and redeploy. The key is only read inside `netlify/functions/assistant.mts`.
+- The Netlify build publishes the recovered asset library from `recovery/legacy/GASMP-Website-Repo/assets`. It does not modify the Cloudflare Worker or D1 database.
