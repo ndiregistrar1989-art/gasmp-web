@@ -21,7 +21,7 @@ Existing accounts, ranks, MMR, match history, points, inventory, staff queues, l
 
 ## Deploy setup
 
-1. In Netlify, connect the public repository `LSPTP-studio/GASMP-web`.
+1. In Netlify, connect the public repository `ndiregistrar1989-art/gasmp-web`.
 2. Set production branch to `main`, build command to the value above, and publish directory to `dist` (or allow the committed `netlify.toml` to supply these settings).
 3. Ensure the project is publicly accessible for players; disable team-login/SSO protection on the public production site.
 4. Keep `.netlify/` in `.gitignore`.
