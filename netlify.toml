@@ -1,0 +1,57 @@
+[build]
+  command = "mkdir -p dist && cp index.html app.js _headers dist/ && cp styles.css dist/"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+# Arena UI is proxied through a Netlify Function so it can receive the new
+# unified visual theme while preserving the existing Cloudflare Worker + D1 backend.
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://cf8e68b4.rank-gasmp.pages.dev/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/overlay/*"
+  to = "https://cf8e68b4.rank-gasmp.pages.dev/overlay/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/store.html"
+  to = "/#store"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ranks.html"
+  to = "/#ranks"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/crates.html"
+  to = "/#store"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cosmetics.html"
+  to = "/#store"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide.html"
+  to = "/#guide"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/staff.html"
+  to = "https://discord.gg/kENq5wwWjZ"
+  status = 302
+  force = true
