@@ -1,8 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101712"><title>Store | GASMP Network</title><link rel="icon" href="/assets/gasmp-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css?v=20261130-nexus2"></head><body data-page="store"><div class="topline"><span class="live-dot"></span> GASMP NETWORK <i>•</i> JAVA SURVIVAL <i>•</i> SEASON 01 <a href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">JOIN DISCORD ↗</a></div>
-<header class="site-header"><a class="brand" href="/"><img src="/assets/gasmp-icon.png" alt="GASMP"><span><b>GASMP</b><small>NETWORK</small></span></a><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-<nav class="main-nav" id="mainNav"><a href="/" data-page="home">Home</a><a href="/store.html" data-page="store">Store</a><a href="/ranks.html" data-page="ranks">Ranks</a><a href="/crates.html" data-page="crates">Crates</a><a href="/cosmetics.html" data-page="cosmetics">Cosmetics</a><a href="/staff.html" data-page="staff">Staff</a><a href="/guide.html" data-page="guide">How to play</a></nav>
-<div class="header-actions"><button class="icon-button" id="openSettings" aria-label="Customize appearance" title="Customize appearance">⚙</button><a class="discord-button" href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Discord <span>↗</span></a></div></header>
-<aside class="settings-drawer" id="settingsDrawer" aria-hidden="true"><div class="drawer-head"><div><small>PERSONALIZE YOUR VIEW</small><h3>Appearance</h3></div><button id="closeSettings" class="icon-button" aria-label="Close settings">×</button></div>
-<section class="setting-group"><b>COLOR MODE</b><div class="segmented"><button data-theme="dark">Dark</button><button data-theme="light">Light</button></div></section>
-<section class="setting-group"><b>ACCENT COLOR</b><div class="swatches"><button data-accent="#a8e063" style="--swatch:#a8e063" aria-label="Lime"></button><button data-accent="#62b7ff" style="--swatch:#62b7ff" aria-label="Blue"></button><button data-accent="#bd8cff" style="--swatch:#bd8cff" aria-label="Purple"></button><button data-accent="#ff9366" style="--swatch:#ff9366" aria-label="Orange"></button><button data-accent="#ff78a8" style="--swatch:#ff78a8" aria-label="Pink"></button><button data-accent="#55d6c2" style="--swatch:#55d6c2" aria-label="Teal"></button></div><label class="custom-color">Custom accent <input type="color" id="customAccent" value="#a8e063"></label></section>
-<section class="setting-group"><b>BACKGROUND</b><div class="background-options"><button class="bg-choice active" data-background="minecraft"><span class="bg-thumb minecraft-thumb"></span><span>Minecraft world</span></button><button class="bg-choice" data-background="plain"><span class="bg-thumb plain-thumb"></span><span>Clean gradient</span></button></div></section><button class="reset-settings" id="resetSettings">Reset appearance</button><p class="settings-note">Your choices are saved on this device and apply across every page.</p></aside><div class="drawer-scrim" id="drawerScrim"></div><main><section class="page-hero page-width"><div class="eyebrow"><span></span> THE OFFICIAL NETWORK STORE</div><h1>SUPPORT THE<br><em>SERVER.</em></h1><p>Browse supporter ranks, themed crates and cosmetic collections. Purchases are coordinated through official Discord tickets.</p></section><section class="page-width store-hub"><div class="hub-grid"><a class="hub-card" href="/ranks.html"><div class="hub-icon"><img src="/assets/ranks/crown.png" alt="Rank emblem"></div><small>01 / SUPPORTER & GAMEPLAY</small><h2>Ranks</h2><p>Explore supporter tiers and earnable progression ranks.</p><b>Browse ranks ↗</b></a><a class="hub-card" href="/crates.html"><div class="hub-icon"><img src="/assets/new-previews/normal_crate.png" alt="Crate preview"></div><small>02 / KEYS & COLLECTIONS</small><h2>Crates</h2><p>Discover each crate and its matching key.</p><b>Browse crates ↗</b></a><a class="hub-card" href="/cosmetics.html"><div class="hub-icon"><img src="/assets/new-previews/wings.png" alt="Cosmetic preview"></div><small>03 / ITEMADDER COLLECTION</small><h2>Cosmetics</h2><p>Browse hats, wings, accessories and furniture.</p><b>Browse cosmetics ↗</b></a></div><div class="purchase-note"><b>Want to purchase?</b><span>Open a ticket in the official GASMP Discord to confirm availability and payment details.</span><a class="btn btn-primary" href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Open Discord ↗</a></div></section></main><footer class="site-footer"><div class="footer-brand"><img src="/assets/gasmp-icon.png" alt=""><span><b>GASMP NETWORK</b><small>Survive without permission.</small></span></div><div class="footer-links"><a href="/store.html">Store</a><a href="/staff.html">Staff</a><a href="/guide.html">How to play</a><a href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Discord ↗</a></div><small class="copyright">© 2026 GASMP Network</small></footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="/js/site.js?v=20261130-nexus2" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1b"><meta name="description" content="Supporter ranks, crates, cosmetics and furniture.">
+<title>GASMP Store | GASMP Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site-v3.css">
+</head>
+<body data-page="store">
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="GASMP Home"><img src="/assets/gasmp-icon.png" alt=""><span><b>GASMP</b><small>MINECRAFT NETWORK</small></span></a>
+  <button class="mobile-nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+    <a data-page-link="home" href="/">Home</a><a data-page-link="play" href="/play">Play</a><a data-page-link="ranks" href="/ranks">Ranks</a><a data-page-link="store" href="/store">Store</a><a data-page-link="tutorial" href="/tutorial">Tutorials</a><a data-page-link="community" href="/community">Community</a><a data-page-link="staff" href="/staff">Staff</a>
+  </nav>
+  <div class="top-actions"><a class="profile-shortcut" href="/profile" id="profileShortcut" hidden>Profile</a><button class="btn btn-ghost btn-small" data-auth-open="login" id="loginButton">Sign in</button><button class="btn btn-primary btn-small" data-auth-open="register" id="signupButton">Sign up</button><a class="arena-shortcut" href="/arena">Arena ↗</a></div>
+</header>
+<main class="page-main"><section class="page-heading"><span class="section-eyebrow">03 / THE COLLECTION</span><h1>MAKE IT<br><em>YOURS.</em></h1><p>Discover supporter ranks, crates, cosmetics and furniture from the GASMP collection.</p></section>
+<section class="store-highlight"><img src="/assets/new-previews/obsidian_crate.png" alt="Obsidian crate preview"><div><span class="section-eyebrow">CRATES · COSMETICS · FURNITURE</span><h2>YOUR NEXT<br><em>FAVOURITE ITEM.</em></h2><p>Explore the recovered catalog and previews. Purchase details are confirmed through official staff tickets.</p><a class="btn btn-primary" href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Ask about the store ↗</a></div></section>
+<section class="catalog-grid"><article class="catalog-card"><img src="/assets/ranks/rank-insignias-preview.png" alt="Supporter rank insignias" loading="lazy"><small>SUPPORTER / 07 TIERS</small><h3>Supporter ranks</h3><p>Donator · VIP · VIP+ · Premium · Deluxe · Ultra · Sponsor</p><a href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Ask about supporter ranks ↗</a></article>
+<article class="catalog-card"><img src="/assets/new-previews/furniture_crate.png" alt="Furniture crate preview" loading="lazy"><small>COLLECTIONS / CRATES & KEYS</small><h3>Crates and keys</h3><p>Browse the themed crates and their matching key collections.</p><a href="https://discord.gg/kENq5wwJZ" target="_blank" rel="noopener">Ask about crates ↗</a></article>
+<article class="catalog-card"><img src="/assets/new-previews/wings.png" alt="Cosmetic wings preview" loading="lazy"><small>ITEMADDER / COSMETICS</small><h3>Cosmetics</h3><p>Hats, wings, ears, tails, accessories and in-game style items.</p><a href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Browse with staff ↗</a></article>
+<article class="catalog-card"><img src="/assets/new-previews/bed.png" alt="Furniture bed preview" loading="lazy"><small>COLLECTIONS / BUILD YOUR SPACE</small><h3>Furniture</h3><p>Decor items and furniture models for your personal builds.</p><a href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Ask about furniture ↗</a></article></section>
+<p class="store-disclaimer">Prices, stock, crate drop tables and automatic fulfilment are not published here. Confirm current details in an official GASMP Discord ticket before paying.</p></main>
+<footer class="site-footer">
+  <div class="footer-brand"><img src="/assets/gasmp-icon.png" alt=""><span><b>GASMP</b><small>YOUR WORLD. YOUR LEGACY.</small></span></div>
+  <p>Java survival · Competitive Arena · Community</p>
+  <div class="footer-links"><a href="/play">Play</a><a href="/ranks">Ranks</a><a href="/tutorial">Tutorials</a><a href="/community">Discord</a><a href="/staff">Staff</a></div>
+  <small class="footer-copy">© 2026 GASMP Network. Not affiliated with Mojang or Microsoft.</small>
+</footer>
+
+<div class="first-visit-shade" id="firstVisit" hidden>
+  <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-kicker">WELCOME TO THE NETWORK</div><button class="icon-close" id="tourClose" aria-label="Close tour">×</button>
+    <div class="tour-emblem">G</div><h2 id="tourTitle">WELCOME TO GASMP.</h2><p id="tourBody">A connected home for survival, competition, ranks, cosmetics and community.</p>
+    <div class="tour-progress" id="tourProgress"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tour-actions"><button class="btn btn-ghost" id="tourSkip">Explore on my own</button><button class="btn btn-primary" id="tourStart">Start guided tour + voice ↗</button></div>
+    <small class="tour-note">Voice narration starts only after you press Start. You can replay the guide from Tutorials.</small>
+  </section>
+</div>
+
+<dialog class="auth-dialog" id="authDialog">
+  <button class="icon-close" data-dialog-close="authDialog" aria-label="Close">×</button><div class="modal-kicker">GASMP PLAYER ACCOUNT</div>
+  <h2 id="authHeading">WELCOME BACK.</h2><p id="authDescription">Sign in to your existing GASMP Arena account.</p>
+  <div class="auth-tabs"><button type="button" data-auth-mode="login" class="active">Sign in</button><button type="button" data-auth-mode="register">Create account</button></div>
+  <form id="authForm">
+    <label id="loginField">Email or username<input id="authLogin" autocomplete="username" required></label>
+    <label id="emailField" hidden>Email address<input id="authEmail" type="email" autocomplete="email"></label>
+    <label id="usernameField" hidden>Username<input id="authUsername" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username"></label>
+    <label>Password<input id="authPassword" type="password" minlength="10" maxlength="256" autocomplete="current-password" required></label>
+    <div class="auth-message" id="authMessage" role="status"></div>
+    <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign in ↗</button>
+  </form>
+  <small class="auth-privacy">One account powers your Arena profile and progression. Never share your password.</small>
+</dialog>
+
+<button class="helper-launcher" id="helperOpen" type="button"><span class="helper-spark">✦</span><span>GASMP Helper</span><small>Ask anything</small></button>
+<aside class="helper-panel" id="helperPanel" aria-hidden="true">
+  <div class="helper-heading"><span class="helper-spark">✦</span><div><b>GASMP HELPER</b><small id="helperMode">Instant guide answers</small></div><button id="helperClose" aria-label="Close helper">×</button></div>
+  <div class="helper-messages" id="helperMessages" aria-live="polite"><div class="chat-bubble bot">Hey! I'm the GASMP Helper. Ask about joining, ranks, accounts, the Store, tutorials or staff.</div></div>
+  <div class="helper-suggestions"><button data-helper="How do I join GASMP?">Join server</button><button data-helper="How do Arena ranks work?">Ranks</button><button data-helper="How do I create an account?">Accounts</button></div>
+  <form class="helper-input" id="helperForm"><input id="helperQuestion" maxlength="600" placeholder="Ask a GASMP question…" aria-label="Ask a GASMP question"><button type="submit" aria-label="Send message">➤</button></form>
+  <small class="helper-disclaimer">For account-specific support, contact official Discord.</small>
+</aside>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle interface sounds" title="Interface sounds">♫</button>
+<script src="/site-v3.js" defer></script>
+</body></html>
