@@ -1,0 +1,4 @@
+Third-party notices
+
+Three.js is loaded from the jsDelivr CDN for client-side 3D previews. Three.js is distributed under the MIT License.
+Google Fonts are loaded from fonts.googleapis.com.
