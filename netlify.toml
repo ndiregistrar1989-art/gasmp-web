@@ -1,16 +1,14 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "mkdir -p dist/assets && cp index.html app.js styles.css redesign.css redesign.js _headers dist/ && cp -R recovery/legacy/GASMP-Website-Repo/assets/. dist/assets/"
+  command = "mkdir -p dist/assets && cp *.html site-v3.css site-v3.js _headers dist/ && cp -R recovery/legacy/GASMP-Website-Repo/assets/. dist/assets/ && cp assets/gasmp-hero.webp dist/assets/"
   publish = "dist"
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Arena UI is proxied through a Netlify Function so it can receive the new
-# unified visual theme while preserving the existing Cloudflare Worker + D1 backend.
-
+# Preserve the existing Cloudflare Arena Worker and D1-backed account system.
 [[redirects]]
   from = "/api/*"
   to = "https://cf8e68b4.rank-gasmp.pages.dev/api/:splat"
@@ -23,38 +21,82 @@
   status = 200
   force = true
 
+# Legacy page aliases lead to the new dedicated sections.
 [[redirects]]
   from = "/store.html"
-  to = "/#store"
+  to = "/store"
   status = 301
   force = true
 
 [[redirects]]
   from = "/ranks.html"
-  to = "/#ranks"
+  to = "/ranks"
   status = 301
   force = true
 
 [[redirects]]
   from = "/crates.html"
-  to = "/#store"
+  to = "/store"
   status = 301
   force = true
 
 [[redirects]]
   from = "/cosmetics.html"
-  to = "/#store"
+  to = "/store"
   status = 301
   force = true
 
 [[redirects]]
   from = "/guide.html"
-  to = "/#guide"
+  to = "/tutorial"
   status = 301
   force = true
 
 [[redirects]]
   from = "/staff.html"
-  to = "https://discord.gg/kENq5wwWjZ"
-  status = 302
+  to = "/staff"
+  status = 301
+  force = true
+
+# Clean tab URLs are rewrites to individual HTML pages, not in-page scroll anchors.
+[[redirects]]
+  from = "/play"
+  to = "/play.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ranks"
+  to = "/ranks.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/store"
+  to = "/store.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/tutorial"
+  to = "/tutorial.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/community"
+  to = "/community.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/staff"
+  to = "/staff.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/profile"
+  to = "/profile.html"
+  status = 200
   force = true
