@@ -38,3 +38,21 @@ The public homepage now uses the recovered GASMP Minecraft artwork and model pre
 - Player profile and staff portal links lead to the existing protected Arena account and staff experiences.
 - The floating GASMP Helper provides verified FAQ answers without any external key. To enable flexible AI responses, set `OPENAI_API_KEY` as a secret Netlify site environment variable with the **Functions** scope and redeploy. The key is only read inside `netlify/functions/assistant.mts`.
 - The Netlify build publishes the recovered asset library from `recovery/legacy/GASMP-Website-Repo/assets`. It does not modify the Cloudflare Worker or D1 database.
+
+
+## Multi-page GASMP site
+
+The public site is now organized into dedicated pages rather than one long-scroll landing page:
+
+- Home
+- Play
+- Ranks
+- Store
+- Tutorials
+- Community
+- Staff
+- Profile
+
+The first-visit welcome tour speaks after the visitor chooses **Start guided tour + voice**; the Tutorials page also has browser voice narration and archived video walkthroughs. Sign-in and registration are routed to the existing Arena `/api/login` and `/api/register` endpoints. The Profile page reads the authenticated `/api/me` response. The compact Helper answers greetings and common GASMP questions locally and can call the deployed assistant function for questions outside its FAQ.
+
+Two original Minecraft-style scene images are included under `assets/`; the legacy Minecraft catalog, rank art, previews and tutorial videos remain in the recovered assets archive. Netlify publishes all top-level HTML pages and rewrites clean tab paths to their matching HTML files. The existing Arena Worker, API and overlay proxies, and Cloudflare D1 database remain unchanged.
