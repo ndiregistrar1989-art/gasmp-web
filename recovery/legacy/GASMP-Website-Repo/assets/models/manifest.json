@@ -1,0 +1,27 @@
+{
+  "crate_models": [
+    "assets/models/crates/normal_crate.svg",
+    "assets/models/crates/medium_crate.svg",
+    "assets/models/crates/premium_crate.svg",
+    "assets/models/crates/hats_crate.svg",
+    "assets/models/crates/wings_crate.svg",
+    "assets/models/crates/furniture_crate.svg",
+    "assets/models/crates/vote_crate.svg",
+    "assets/models/crates/aether_crate.svg",
+    "assets/models/crates/tidal_crate.svg",
+    "assets/models/crates/obsidian_crate.svg"
+  ],
+  "key_models": [
+    "assets/models/keys/normal_key.svg",
+    "assets/models/keys/medium_key.svg",
+    "assets/models/keys/premium_key.svg",
+    "assets/models/keys/hats_key.svg",
+    "assets/models/keys/wings_key.svg",
+    "assets/models/keys/furniture_key.svg",
+    "assets/models/keys/vote_key.svg",
+    "assets/models/keys/aether_key.svg",
+    "assets/models/keys/tidal_key.svg",
+    "assets/models/keys/obsidian_key.svg"
+  ],
+  "catalog_models": 96
+}

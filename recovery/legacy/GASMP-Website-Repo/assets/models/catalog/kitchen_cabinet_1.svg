@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+ <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7ff"/><stop offset=".27" stop-color="#64ef9e"/><stop offset="1" stop-color="#26385a"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd47b"/><stop offset=".45" stop-color="#64ef9e"/><stop offset="1" stop-color="#26385a"/></linearGradient>
+ <filter id="shine"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs><g><ellipse cx="256" cy="401" rx="180" ry="28" fill="#07101d" opacity=".22"/><rect x="134" y="120" width="244" height="280" rx="22" fill="url(#c)" stroke="#172033" stroke-width="16"/><path d="M160 177H352M160 235H352M160 293H352" stroke="#ffd47b" stroke-width="12"/><circle cx="256" cy="340" r="22" fill="#f5f7ff"/></g><g fill="#f5f7ff" opacity=".85" filter="url(#shine)"><circle cx="95" cy="110" r="5"/><circle cx="405" cy="130" r="6"/><path d="M408 350l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/></g></svg>

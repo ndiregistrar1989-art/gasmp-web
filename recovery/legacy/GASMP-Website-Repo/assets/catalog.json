@@ -1,0 +1,578 @@
+[
+  {
+    "id": "angel_wings",
+    "name": "Angel Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "astronaut_wings",
+    "name": "Astronaut Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "aviator",
+    "name": "Aviator Cap",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "axolotl_hood",
+    "name": "Axolotl Hood",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "category": "Accessories",
+    "model": "cosmetics/backpack.json"
+  },
+  {
+    "id": "bed_large",
+    "name": "Large Bed",
+    "category": "Furniture",
+    "model": "furniture/bed.json"
+  },
+  {
+    "id": "bed_small",
+    "name": "Small Bed",
+    "category": "Furniture",
+    "model": "furniture/bed.json"
+  },
+  {
+    "id": "bench",
+    "name": "Bench",
+    "category": "Furniture",
+    "model": "furniture/seat.json"
+  },
+  {
+    "id": "bloom_crown",
+    "name": "Flower Crown",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "bluefire_wings",
+    "name": "Bluefire Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "bonnie_plush",
+    "name": "Bonnie Plush",
+    "category": "Furniture",
+    "model": "furniture/plush.json"
+  },
+  {
+    "id": "brown_wings",
+    "name": "Brown Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "bumblebee",
+    "name": "Bumblebee Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "bunny_beanie",
+    "name": "Bunny Beanie",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "butterfly_wings",
+    "name": "Butterfly Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "chandelier",
+    "name": "Chandelier",
+    "category": "Furniture",
+    "model": "furniture/lamp.json"
+  },
+  {
+    "id": "chef",
+    "name": "Chef Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "chica_plush",
+    "name": "Chica Plush",
+    "category": "Furniture",
+    "model": "furniture/plush.json"
+  },
+  {
+    "id": "chicken_hat",
+    "name": "Chicken Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "chimney",
+    "name": "Kitchen Chimney",
+    "category": "Furniture",
+    "model": "furniture/lamp.json"
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "cozy_pom",
+    "name": "Cozy Pom Beanie",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "decorative_plant",
+    "name": "Decorative Plant",
+    "category": "Furniture",
+    "model": "furniture/plant.json"
+  },
+  {
+    "id": "demon_wings",
+    "name": "Demon Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "diving_helmet",
+    "name": "Diving Helmet",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "door_frame",
+    "name": "Door Frame",
+    "category": "Furniture",
+    "model": "furniture/window.json"
+  },
+  {
+    "id": "dragon_wings",
+    "name": "Dragon Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "dusty_cowboy",
+    "name": "Dusty Cowboy",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "eagle_wings",
+    "name": "Eagle Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "enchants",
+    "name": "Enchantment Display",
+    "category": "Furniture",
+    "model": "furniture/props.json"
+  },
+  {
+    "id": "feral_bear_ears",
+    "name": "Bear Ears",
+    "category": "Accessories",
+    "model": "cosmetics/ears.json"
+  },
+  {
+    "id": "feral_bear_tail",
+    "name": "Bear Tail",
+    "category": "Accessories",
+    "model": "cosmetics/tails.json"
+  },
+  {
+    "id": "feral_cat_ears",
+    "name": "Cat Ears",
+    "category": "Accessories",
+    "model": "cosmetics/ears.json"
+  },
+  {
+    "id": "feral_cat_tail",
+    "name": "Cat Tail",
+    "category": "Accessories",
+    "model": "cosmetics/tails.json"
+  },
+  {
+    "id": "feral_fox_ears",
+    "name": "Fox Ears",
+    "category": "Accessories",
+    "model": "cosmetics/ears.json"
+  },
+  {
+    "id": "feral_fox_tail",
+    "name": "Fox Tail",
+    "category": "Accessories",
+    "model": "cosmetics/tails.json"
+  },
+  {
+    "id": "feral_rabbit_ears",
+    "name": "Rabbit Ears",
+    "category": "Accessories",
+    "model": "cosmetics/ears.json"
+  },
+  {
+    "id": "feral_rabbit_tail",
+    "name": "Rabbit Tail",
+    "category": "Accessories",
+    "model": "cosmetics/tails.json"
+  },
+  {
+    "id": "feral_tiger_ears",
+    "name": "Tiger Ears",
+    "category": "Accessories",
+    "model": "cosmetics/ears.json"
+  },
+  {
+    "id": "feral_tiger_tail",
+    "name": "Tiger Tail",
+    "category": "Accessories",
+    "model": "cosmetics/tails.json"
+  },
+  {
+    "id": "feral_wolf_ears",
+    "name": "Wolf Ears",
+    "category": "Accessories",
+    "model": "cosmetics/ears.json"
+  },
+  {
+    "id": "feral_wolf_tail",
+    "name": "Wolf Tail",
+    "category": "Accessories",
+    "model": "cosmetics/tails.json"
+  },
+  {
+    "id": "fiesta",
+    "name": "Fiesta Sombrero",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "flight_hat",
+    "name": "Flight Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "fox_ears",
+    "name": "Fox Cap",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "foxy_plush",
+    "name": "Foxy Plush",
+    "category": "Furniture",
+    "model": "furniture/plush.json"
+  },
+  {
+    "id": "freddy_plush",
+    "name": "Freddy Plush",
+    "category": "Furniture",
+    "model": "furniture/plush.json"
+  },
+  {
+    "id": "fridge",
+    "name": "Fridge",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "frog_bucket",
+    "name": "Frog Bucket Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "frost_diadem",
+    "name": "Frost Diadem",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "glass_table",
+    "name": "Glass Table",
+    "category": "Furniture",
+    "model": "furniture/table.json"
+  },
+  {
+    "id": "golden_freddy_plush",
+    "name": "Golden Freddy Plush",
+    "category": "Furniture",
+    "model": "furniture/plush.json"
+  },
+  {
+    "id": "golden_wings",
+    "name": "Golden Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "jellyfish",
+    "name": "Jellyfish Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "kitchen_cabinet",
+    "name": "Kitchen Cabinet",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "kitchen_cabinet_1",
+    "name": "Open Kitchen Cabinet",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "kitchen_cabinet_2",
+    "name": "Large Open Kitchen Cabinet",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "kitchen_chair",
+    "name": "Kitchen Chair",
+    "category": "Furniture",
+    "model": "furniture/seat.json"
+  },
+  {
+    "id": "kitchen_sink",
+    "name": "Kitchen Sink",
+    "category": "Furniture",
+    "model": "furniture/sink.json"
+  },
+  {
+    "id": "kitchen_table",
+    "name": "Kitchen Table",
+    "category": "Furniture",
+    "model": "furniture/table.json"
+  },
+  {
+    "id": "lamp",
+    "name": "Lamp",
+    "category": "Furniture",
+    "model": "furniture/lamp.json"
+  },
+  {
+    "id": "laptop",
+    "name": "Laptop",
+    "category": "Furniture",
+    "model": "furniture/screen.json"
+  },
+  {
+    "id": "little_dragon",
+    "name": "Little Dragon",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "midnight_wizard",
+    "name": "Midnight Wizard",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "military_helmet",
+    "name": "Military Helmet",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "miner",
+    "name": "Miner Helmet",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "modern_sofa",
+    "name": "Modern Sofa",
+    "category": "Furniture",
+    "model": "furniture/seat.json"
+  },
+  {
+    "id": "motorcycle_helmet",
+    "name": "Motorcycle Helmet",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "ocean_wings",
+    "name": "Ocean Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "panda_cap",
+    "name": "Panda Cap",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "parcel",
+    "name": "Parcel Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "phoenix_wings",
+    "name": "Phoenix Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "pizza_box",
+    "name": "Pizza Box",
+    "category": "Furniture",
+    "model": "furniture/box.json"
+  },
+  {
+    "id": "pot_hat",
+    "name": "Pot Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "purple_wings",
+    "name": "Purple Wings",
+    "category": "Wings",
+    "model": "cosmetics/wings.json"
+  },
+  {
+    "id": "retro_tv",
+    "name": "Retro TV Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "royal_crown",
+    "name": "Royal Crown",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "rubber_duck",
+    "name": "Rubber Duck",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "sea_captain",
+    "name": "Sea Captain",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "sofa",
+    "name": "Small Sofa",
+    "category": "Furniture",
+    "model": "furniture/seat.json"
+  },
+  {
+    "id": "sofa_large",
+    "name": "Large Sofa",
+    "category": "Furniture",
+    "model": "furniture/seat.json"
+  },
+  {
+    "id": "steam_topper",
+    "name": "Steampunk Top Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "stove",
+    "name": "Stove",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "straw_garden",
+    "name": "Garden Straw Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "street_cap",
+    "name": "Street Cap",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "sushi",
+    "name": "Salmon Sushi",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "the_puppet_plush",
+    "name": "The Puppet Plush",
+    "category": "Furniture",
+    "model": "furniture/plush.json"
+  },
+  {
+    "id": "toadstool",
+    "name": "Toadstool",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "top_hat",
+    "name": "Top Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "trailblazer",
+    "name": "Trailblazer",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "tv",
+    "name": "Television",
+    "category": "Furniture",
+    "model": "furniture/screen.json"
+  },
+  {
+    "id": "ufo",
+    "name": "UFO Hat",
+    "category": "Hats",
+    "model": "cosmetics/hat.json"
+  },
+  {
+    "id": "wardrobe",
+    "name": "Wardrobe",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "washing_machine",
+    "name": "Washing Machine",
+    "category": "Furniture",
+    "model": "furniture/cabinet.json"
+  },
+  {
+    "id": "window",
+    "name": "Window",
+    "category": "Furniture",
+    "model": "furniture/window.json"
+  },
+  {
+    "id": "window_curtains",
+    "name": "Window Curtains",
+    "category": "Furniture",
+    "model": "furniture/window.json"
+  }
+]

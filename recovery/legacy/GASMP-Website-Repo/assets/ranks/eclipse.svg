@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GASMP rank insignia">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8E44AD"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="url(#g)" stroke="#8E44AD" stroke-width="2" stroke-linejoin="round" filter="url(#glow)" style="color:#8E44AD"><circle cx="32" cy="32" r="24"/><circle cx="40" cy="25" r="20" fill="#081322"/><path d="M13 48 51 10" stroke="#fff" stroke-width="3" opacity=".7"/></g>
+<circle cx="32" cy="32" r="29" fill="none" stroke="#8E44AD" stroke-opacity=".32" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"base":"minecraft:block/orange_concrete","accent":"minecraft:block/gold_block","particle":"#base"},"elements":[{"from":[2,2,2],"to":[14,14,14],"faces":{"north":{"texture":"#base"},"south":{"texture":"#base"},"east":{"texture":"#base"},"west":{"texture":"#base"},"up":{"texture":"#accent"},"down":{"texture":"#base"}}}]}

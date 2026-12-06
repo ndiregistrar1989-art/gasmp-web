@@ -1,0 +1,2327 @@
+# GASMP ItemsAdder 4.x content; IDs match crates.yml and decoration-shop.yml.
+info:
+  namespace: gasmp
+items:
+  hats_key:
+    name: "&6&lHAT HALL PASS"
+    material: TRIPWIRE_HOOK
+    lore: ["&7Unlocks the HAT HALL.", "&8GASMP • COSMETIC KEY"]
+    graphics: { model: item/crates/generated/hats_key }
+    resource: { material: TRIPWIRE_HOOK, generate: false, model_path: item/crates/generated/hats_key }
+  hats_crate:
+    name: "&6&lTHE HAT HALL"
+    material: PAPER
+    lore: ["&7A dedicated hat and headwear vault.", "&8GASMP • COSMETIC CRATE"]
+    graphics: { model: item/crates/generated/hats_crate }
+    resource: { material: PAPER, generate: false, model_path: item/crates/generated/hats_crate }
+  wings_key:
+    name: "&b&lWING SANCTUM FEATHER"
+    material: TRIPWIRE_HOOK
+    lore: ["&7Unlocks the WING SANCTUM.", "&8GASMP • COSMETIC KEY"]
+    graphics: { model: item/crates/generated/wings_key }
+    resource: { material: TRIPWIRE_HOOK, generate: false, model_path: item/crates/generated/wings_key }
+  wings_crate:
+    name: "&b&lTHE WING SANCTUM"
+    material: PAPER
+    lore: ["&7A skybound wing cosmetic vault.", "&8GASMP • COSMETIC CRATE"]
+    graphics: { model: item/crates/generated/wings_crate }
+    resource: { material: PAPER, generate: false, model_path: item/crates/generated/wings_crate }
+  furniture_key:
+    name: "&d&lFURNITURE FOUNDRY TOKEN"
+    material: TRIPWIRE_HOOK
+    lore: ["&7Unlocks the FURNITURE FOUNDRY.", "&8GASMP • COSMETIC KEY"]
+    graphics: { model: item/crates/generated/furniture_key }
+    resource: { material: TRIPWIRE_HOOK, generate: false, model_path: item/crates/generated/furniture_key }
+  furniture_crate:
+    name: "&d&lTHE FURNITURE FOUNDRY"
+    material: PAPER
+    lore: ["&7A builder-focused furniture vault.", "&8GASMP • COSMETIC CRATE"]
+    graphics: { model: item/crates/generated/furniture_crate }
+    resource: { material: PAPER, generate: false, model_path: item/crates/generated/furniture_crate }
+  vote_key:
+    name: "&e&lVOTE TOKEN"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks the VOTE CRATE."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/vote_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/vote_key
+  vote_crate:
+    name: "&e&lTHE VOTE CRATE"
+    material: PAPER
+    lore:
+      - "&7A fair thank-you crate for voting."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/vote_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/vote_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+  normal_key:
+    name: "&a&lTRAILBLAZER SEAL"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks the TRAILBLAZER CACHE."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/normal_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/normal_key
+  medium_key:
+    name: "&5&lEMBERFORGE SIGIL"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks the EMBERFORGE RELIQUARY."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/medium_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/medium_key
+  premium_key:
+    name: "&6&lTIDAL CROWN CREST"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks the TIDAL CROWN VAULT."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/premium_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/premium_key
+  normal_crate:
+    name: "&a&lTHE TRAILBLAZER CACHE"
+    material: PAPER
+    lore:
+      - "&7An emerald-sealed cache holding classic GASMP cosmetics."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/normal_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/normal_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+  medium_crate:
+    name: "&5&lTHE EMBERFORGE RELIQUARY"
+    material: PAPER
+    lore:
+      - "&7A rune-bound reliquary with improved rare cosmetic odds."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/medium_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/medium_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+  premium_crate:
+    name: "&6&lTHE TIDAL CROWN VAULT"
+    material: PAPER
+    lore:
+      - "&7A gilded eclipse vault with the rarest cosmetic odds."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/premium_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/premium_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+  aether_key:
+    name: "&b&lASTRAL VAULT SIGIL"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks ASTRAL VAULT cosmetics."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/aether_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/aether_key
+
+  aether_crate:
+    name: "&b&lTHE ASTRAL VAULT"
+    material: PAPER
+    lore:
+      - "&7An emerald-sealed cache holding classic GASMP cosmetics."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/aether_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/aether_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+
+  tidal_key:
+    name: "&3&lFROSTWAVE TOKEN"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks FROSTWAVE TROVE cosmetics."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/tidal_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/tidal_key
+
+  tidal_crate:
+    name: "&3&lTHE FROSTWAVE TROVE"
+    material: PAPER
+    lore:
+      - "&7An emerald-sealed cache holding classic GASMP cosmetics."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/tidal_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/tidal_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+
+  obsidian_key:
+    name: "&c&lOBSIDIAN APEX SEAL"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Unlocks OBSIDIAN APEX cosmetics."
+      - "&8GASMP • KEY ITEM"
+    graphics:
+      model: item/crates/generated/obsidian_key
+    resource:
+      material: TRIPWIRE_HOOK
+      generate: false
+      model_path: item/crates/generated/obsidian_key
+
+  obsidian_crate:
+    name: "&c&lTHE OBSIDIAN APEX"
+    material: PAPER
+    lore:
+      - "&7An emerald-sealed cache holding classic GASMP cosmetics."
+      - "&8GASMP • CRATE"
+    graphics:
+      model: item/crates/generated/obsidian_crate
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/crates/generated/obsidian_crate
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.04, z: 0 }
+          scale: { x: 0.94, y: 0.94, z: 0.94 }
+
+  angel_wings:
+    name: "&d&lAngel Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/angel_wings
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/angel_wings
+  astronaut_wings:
+    name: "&d&lAstronaut Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/astronaut_wings
+      color: "#d8b4fe"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/astronaut_wings
+  aviator:
+    name: "&d&lAviator Cap"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/aviator
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/aviator
+    behaviours:
+      hat: true
+  axolotl_hood:
+    name: "&d&lAxolotl Hood"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/axolotl_hood
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/axolotl_hood
+    behaviours:
+      hat: true
+  backpack:
+    name: "&d&lBackpack"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/backpack
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/backpack
+  bed_large:
+    name: "&d&lLarge Bed"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/bed_large
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bed_large
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  bed_small:
+    name: "&d&lSmall Bed"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/bed_small
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bed_small
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  bench:
+    name: "&d&lBench"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/bench
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bench
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  bloom_crown:
+    name: "&d&lFlower Crown"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/bloom_crown
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bloom_crown
+    behaviours:
+      hat: true
+  bluefire_wings:
+    name: "&d&lBluefire Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/bluefire_wings
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bluefire_wings
+  bonnie_plush:
+    name: "&d&lBonnie Plush"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/bonnie_plush
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bonnie_plush
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  brown_wings:
+    name: "&d&lBrown Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/brown_wings
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/brown_wings
+  bumblebee:
+    name: "&d&lBumblebee Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/bumblebee
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bumblebee
+    behaviours:
+      hat: true
+  bunny_beanie:
+    name: "&d&lBunny Beanie"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/bunny_beanie
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/bunny_beanie
+    behaviours:
+      hat: true
+  butterfly_wings:
+    name: "&d&lButterfly Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/butterfly_wings
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/butterfly_wings
+  chandelier:
+    name: "&d&lChandelier"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/chandelier
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/chandelier
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  chef:
+    name: "&d&lChef Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/chef
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/chef
+    behaviours:
+      hat: true
+  chica_plush:
+    name: "&d&lChica Plush"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/chica_plush
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/chica_plush
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  chicken_hat:
+    name: "&d&lChicken Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/chicken_hat
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/chicken_hat
+    behaviours:
+      hat: true
+  chimney:
+    name: "&d&lKitchen Chimney"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/chimney
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/chimney
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  corsair:
+    name: "&d&lCorsair"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/corsair
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/corsair
+    behaviours:
+      hat: true
+  cozy_pom:
+    name: "&d&lCozy Pom Beanie"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/cozy_pom
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/cozy_pom
+    behaviours:
+      hat: true
+  decorative_plant:
+    name: "&d&lDecorative Plant"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/decorative_plant
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/decorative_plant
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  demon_wings:
+    name: "&d&lDemon Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/demon_wings
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/demon_wings
+  diving_helmet:
+    name: "&d&lDiving Helmet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/diving_helmet
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/diving_helmet
+    behaviours:
+      hat: true
+  door_frame:
+    name: "&d&lDoor Frame"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/door_frame
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/door_frame
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  dragon_wings:
+    name: "&d&lDragon Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/dragon_wings
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/dragon_wings
+  dusty_cowboy:
+    name: "&d&lDusty Cowboy"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/dusty_cowboy
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/dusty_cowboy
+    behaviours:
+      hat: true
+  eagle_wings:
+    name: "&d&lEagle Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/eagle_wings
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/eagle_wings
+  enchants:
+    name: "&d&lEnchantment Display"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/enchants
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/enchants
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  feral_bear_ears:
+    name: "&d&lBear Ears"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_bear_ears
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_bear_ears
+    behaviours:
+      hat: true
+  feral_bear_tail:
+    name: "&d&lBear Tail"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_bear_tail
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_bear_tail
+  feral_cat_ears:
+    name: "&d&lCat Ears"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_cat_ears
+      color: "#93c5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_cat_ears
+    behaviours:
+      hat: true
+  feral_cat_tail:
+    name: "&d&lCat Tail"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_cat_tail
+      color: "#d8b4fe"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_cat_tail
+  feral_fox_ears:
+    name: "&d&lFox Ears"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_fox_ears
+      color: "#d8b4fe"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_fox_ears
+    behaviours:
+      hat: true
+  feral_fox_tail:
+    name: "&d&lFox Tail"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_fox_tail
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_fox_tail
+  feral_rabbit_ears:
+    name: "&d&lRabbit Ears"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_rabbit_ears
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_rabbit_ears
+    behaviours:
+      hat: true
+  feral_rabbit_tail:
+    name: "&d&lRabbit Tail"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_rabbit_tail
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_rabbit_tail
+  feral_tiger_ears:
+    name: "&d&lTiger Ears"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_tiger_ears
+      color: "#d8b4fe"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_tiger_ears
+    behaviours:
+      hat: true
+  feral_tiger_tail:
+    name: "&d&lTiger Tail"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_tiger_tail
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_tiger_tail
+  feral_wolf_ears:
+    name: "&d&lWolf Ears"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_wolf_ears
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_wolf_ears
+    behaviours:
+      hat: true
+  feral_wolf_tail:
+    name: "&d&lWolf Tail"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/feral_wolf_tail
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/feral_wolf_tail
+  fiesta:
+    name: "&d&lFiesta Sombrero"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/fiesta
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/fiesta
+    behaviours:
+      hat: true
+  flight_hat:
+    name: "&d&lFlight Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/flight_hat
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/flight_hat
+    behaviours:
+      hat: true
+  fox_ears:
+    name: "&d&lFox Cap"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/fox_ears
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/fox_ears
+    behaviours:
+      hat: true
+  foxy_plush:
+    name: "&d&lFoxy Plush"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/foxy_plush
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/foxy_plush
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  freddy_plush:
+    name: "&d&lFreddy Plush"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/freddy_plush
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/freddy_plush
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  fridge:
+    name: "&d&lFridge"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/fridge
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/fridge
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  frog_bucket:
+    name: "&d&lFrog Bucket Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/frog_bucket
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/frog_bucket
+    behaviours:
+      hat: true
+  frost_diadem:
+    name: "&d&lFrost Diadem"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/frost_diadem
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/frost_diadem
+    behaviours:
+      hat: true
+  glass_table:
+    name: "&d&lGlass Table"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/glass_table
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/glass_table
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  golden_freddy_plush:
+    name: "&d&lGolden Freddy Plush"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/golden_freddy_plush
+      color: "#93c5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/golden_freddy_plush
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  golden_wings:
+    name: "&d&lGolden Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/golden_wings
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/golden_wings
+  jellyfish:
+    name: "&d&lJellyfish Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/jellyfish
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/jellyfish
+    behaviours:
+      hat: true
+  kitchen_cabinet:
+    name: "&d&lKitchen Cabinet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/kitchen_cabinet
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/kitchen_cabinet
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  kitchen_cabinet_1:
+    name: "&d&lOpen Kitchen Cabinet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/kitchen_cabinet_1
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/kitchen_cabinet_1
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  kitchen_cabinet_2:
+    name: "&d&lLarge Open Kitchen Cabinet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/kitchen_cabinet_2
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/kitchen_cabinet_2
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  kitchen_chair:
+    name: "&d&lKitchen Chair"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/kitchen_chair
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/kitchen_chair
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  kitchen_sink:
+    name: "&d&lKitchen Sink"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/kitchen_sink
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/kitchen_sink
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  kitchen_table:
+    name: "&d&lKitchen Table"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/kitchen_table
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/kitchen_table
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  lamp:
+    name: "&d&lLamp"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/lamp
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/lamp
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  laptop:
+    name: "&d&lLaptop"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/laptop
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/laptop
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  little_dragon:
+    name: "&d&lLittle Dragon"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/little_dragon
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/little_dragon
+    behaviours:
+      hat: true
+  midnight_wizard:
+    name: "&d&lMidnight Wizard"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/midnight_wizard
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/midnight_wizard
+    behaviours:
+      hat: true
+  military_helmet:
+    name: "&d&lMilitary Helmet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/military_helmet
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/military_helmet
+    behaviours:
+      hat: true
+  miner:
+    name: "&d&lMiner Helmet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/miner
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/miner
+    behaviours:
+      hat: true
+  modern_sofa:
+    name: "&d&lModern Sofa"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/modern_sofa
+      color: "#93c5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/modern_sofa
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  motorcycle_helmet:
+    name: "&d&lMotorcycle Helmet"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/motorcycle_helmet
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/motorcycle_helmet
+    behaviours:
+      hat: true
+  ocean_wings:
+    name: "&d&lOcean Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/ocean_wings
+      color: "#93c5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/ocean_wings
+  panda_cap:
+    name: "&d&lPanda Cap"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/panda_cap
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/panda_cap
+    behaviours:
+      hat: true
+  parcel:
+    name: "&d&lParcel Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/parcel
+      color: "#93c5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/parcel
+    behaviours:
+      hat: true
+  phoenix_wings:
+    name: "&d&lPhoenix Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/phoenix_wings
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/phoenix_wings
+  pizza_box:
+    name: "&d&lPizza Box"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/pizza_box
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/pizza_box
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  pot_hat:
+    name: "&d&lPot Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/pot_hat
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/pot_hat
+    behaviours:
+      hat: true
+  purple_wings:
+    name: "&d&lPurple Wings"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/purple_wings
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/purple_wings
+  retro_tv:
+    name: "&d&lRetro TV Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/retro_tv
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/retro_tv
+    behaviours:
+      hat: true
+  royal_crown:
+    name: "&d&lRoyal Crown"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/royal_crown
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/royal_crown
+    behaviours:
+      hat: true
+  rubber_duck:
+    name: "&d&lRubber Duck"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/rubber_duck
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/rubber_duck
+    behaviours:
+      hat: true
+  sea_captain:
+    name: "&d&lSea Captain"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/sea_captain
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/sea_captain
+    behaviours:
+      hat: true
+  sofa:
+    name: "&d&lSmall Sofa"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/sofa
+      color: "#fca5a5"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/sofa
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  sofa_large:
+    name: "&d&lLarge Sofa"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/sofa_large
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/sofa_large
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  steam_topper:
+    name: "&d&lSteampunk Top Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/steam_topper
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/steam_topper
+    behaviours:
+      hat: true
+  stove:
+    name: "&d&lStove"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/stove
+      color: "#93c5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/stove
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  straw_garden:
+    name: "&d&lGarden Straw Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/straw_garden
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/straw_garden
+    behaviours:
+      hat: true
+  street_cap:
+    name: "&d&lStreet Cap"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/street_cap
+      color: "#d8b4fe"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/street_cap
+    behaviours:
+      hat: true
+  sushi:
+    name: "&d&lSalmon Sushi"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/sushi
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/sushi
+    behaviours:
+      hat: true
+  the_puppet_plush:
+    name: "&d&lThe Puppet Plush"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/the_puppet_plush
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/the_puppet_plush
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  toadstool:
+    name: "&d&lToadstool"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/toadstool
+      color: "#c4b5fd"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/toadstool
+    behaviours:
+      hat: true
+  top_hat:
+    name: "&d&lTop Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/top_hat
+      color: "#67e8f9"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/top_hat
+    behaviours:
+      hat: true
+  trailblazer:
+    name: "&d&lTrailblazer"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/trailblazer
+      color: "#f9a8d4"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/trailblazer
+    behaviours:
+      hat: true
+  tv:
+    name: "&d&lTelevision"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/tv
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/tv
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  ufo:
+    name: "&d&lUFO Hat"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • COSMETIC COLLECTION"
+    graphics:
+      model: item/generated/ufo
+      color: "#d8b4fe"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/ufo
+    behaviours:
+      hat: true
+  wardrobe:
+    name: "&d&lWardrobe"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/wardrobe
+      color: "#a5b4fc"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/wardrobe
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  washing_machine:
+    name: "&d&lWashing Machine"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/washing_machine
+      color: "#fde68a"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/washing_machine
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  window:
+    name: "&d&lWindow"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/window
+      color: "#86efac"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/window
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }
+  window_curtains:
+    name: "&d&lWindow Curtains"
+    material: PAPER
+    lore:
+      - "&7GASMP Cosmetic Collectible"
+      - "&8GASMP • DECOR COLLECTION"
+    graphics:
+      model: item/generated/window_curtains
+      color: "#fdba74"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/generated/window_curtains
+    behaviours:
+      furniture:
+        entity: item_display
+        gravity: false
+        fixed_rotation: false
+        solid: true
+        drop_when_mined: true
+        hitbox:
+          length: 1
+          width: 1
+          height: 1
+        placeable_on:
+          walls: false
+          ceiling: false
+          floor: true
+        display_transformation:
+          transform: HEAD
+          translation: { x: 0, y: 0.08, z: 0 }
+          scale: { x: 0.88, y: 0.88, z: 0.88 }

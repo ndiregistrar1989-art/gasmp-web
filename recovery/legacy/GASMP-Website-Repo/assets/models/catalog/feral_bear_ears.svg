@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+ <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7ff"/><stop offset=".27" stop-color="#ef64ae"/><stop offset="1" stop-color="#26385a"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd47b"/><stop offset=".45" stop-color="#ef64ae"/><stop offset="1" stop-color="#26385a"/></linearGradient>
+ <filter id="shine"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs><g><path d="M120 338L130 120Q205 76 225 318Z" fill="url(#c)" stroke="#172033" stroke-width="15"/><path d="M392 338L382 120Q307 76 287 318Z" fill="url(#g)" stroke="#172033" stroke-width="15"/><path d="M158 282L164 163 199 281Z" fill="#ffd47b"/><path d="M354 282L348 163 313 281Z" fill="#ffd47b"/><path d="M205 330H307" stroke="#f5f7ff" stroke-width="20" stroke-linecap="round"/></g><g fill="#f5f7ff" opacity=".85" filter="url(#shine)"><circle cx="95" cy="110" r="5"/><circle cx="405" cy="130" r="6"/><path d="M408 350l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/></g></svg>

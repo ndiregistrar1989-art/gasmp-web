@@ -1,0 +1,7 @@
+Three.js is used as the browser-side 3D rendering library.
+Project: https://threejs.org/
+License: MIT
+CDN: https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js
+The supplied Minecraft model JSON files remain project assets.
+GASMP UI SFX: SFXMint ready-click-06.mp3, ready-success-06.mp3, ui-element-appear-06.mp3, and ready-toggle-06.mp3 are referenced remotely. Their source pages state CC0 1.0, commercial use allowed, no attribution, and direct hotlinking welcome. These audio files are not redistributed in this package.
+Sources: https://sfxmint.com/sounds/ready-click-06 ; https://sfxmint.com/sounds/ready-success-06 ; https://sfxmint.com/sounds/ui-element-appear-06 ; https://sfxmint.com/sounds/ready-toggle-06
