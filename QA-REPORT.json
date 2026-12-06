@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "checks": {
+    "js_syntax": {"pass": true, "stderr": ""},
+    "html": {"pass": true, "page_count": 7, "missing_local_refs": [], "duplicate_ids": []},
+    "css": {"pass": true, "parse_errors": [], "missing_assets": []},
+    "staff_name": {"pass": true, "correct_handle_present": true},
+    "onboarding": {"first_visit_modal_hook": true, "typewriter_hook": true, "sound_setting_hook": true, "reduced_motion_rule": true},
+    "web_item_art": {"pass": true, "catalog": 96, "catalog_svgs": 96, "crate_svgs": 10, "key_svgs": 10, "svg_xml_errors": []},
+    "itemsadder_models": {"pass": true, "yaml_item_count": 116, "model_paths_checked": 116, "model_json_files": 151, "missing_model_files": [], "model_path_mismatches": [], "invalid_json": [], "undefined_texture_variables": [], "element_bounds_errors": [], "unsupported_rotation_angles": []},
+    "tutorial_video_assets": {"pass": true, "videos": {"gasmp-join-guide.mp4": {"streams": [{"codec_name": "h264", "width": 1920, "height": 1080}, {"codec_name": "aac"}], "format": {"duration": "106.383333", "size": "8980180"}}, "gasmp-skin-guide.mp4": {"streams": [{"codec_name": "h264", "width": 1280, "height": 720}], "format": {"duration": "27.866667", "size": "697938"}}}},
+    "guide": {"pass": true, "videos": 2, "copy_command": "/skin url \"https://minesk.in/SKIN_ID\" slim"}
+  },
+  "limitations": [
+    "Browser automation could not run: the available Chromium runtime returned ERR_BLOCKED_BY_ADMINISTRATOR for both localhost and file URLs. Static HTML/CSS/JS/model/media checks were run instead.",
+    "The ItemsAdder models pass static JSON/path/geometry validation, but still require a live Minecraft client/server render check before production replacement."
+  ]
+}
