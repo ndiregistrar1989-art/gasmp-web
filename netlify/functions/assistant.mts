@@ -1,5 +1,6 @@
 declare const Netlify: { env: { get(name: string): string | undefined } };
 const FAQ: Array<{ match: RegExp; answer: string }> = [
+  { match: /^(hi|hey|hello|yo|sup|good morning|good afternoon|good evening)[!. ]*$/i, answer: "Hey! Welcome to GASMP. What are you trying to do today — join the Minecraft server, check ranks, create an account, browse the Store, or get help?" },
   { match: /\b(join|connect|server|ip|address|minecraft|java)\b/i, answer: "To join GASMP, launch Minecraft Java Edition, open Multiplayer, choose Add Server, and enter gasmp.srein.fun. Save it, select GASMP, then connect. The homepage Tutorial section has a video and voice walkthrough." },
   { match: /\b(rank|star|stars|rookie|bronze|silver|gold|platinum|diamond|master|legend|mmr)\b/i, answer: "Arena career-star milestones are Rookie 10, Bronze 50, Silver 120, Gold 220, Platinum 350, Diamond 520, Master 750, Grandmaster 1,050, Champion 1,450, and Legend 2,000 stars. Survival ranks and Arena ranks are separate. Open /arena to see your live progression." },
   { match: /\b(sign.?up|register|account|login|log in|sign in|password)\b/i, answer: "Use the Sign in or Create account buttons on the homepage. Registration needs an email, a 3–24 character username (letters, numbers, underscores), and a password of at least 10 characters. New accounts continue through player setup in the Arena." },
