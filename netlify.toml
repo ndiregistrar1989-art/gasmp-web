@@ -1,9 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
-  command = "mkdir -p dist && cp index.html app.js _headers dist/ && cp styles.css dist/"
+  command = "mkdir -p dist/assets && cp index.html app.js styles.css redesign.css redesign.js _headers dist/ && cp -R assets/. dist/assets/ && cp -R recovery/legacy/GASMP-Website-Repo/assets/. dist/assets/"
   publish = "dist"
 
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 # Arena UI is proxied through a Netlify Function so it can receive the new
 # unified visual theme while preserving the existing Cloudflare Worker + D1 backend.
