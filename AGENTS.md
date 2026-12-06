@@ -2,7 +2,7 @@
 
 ## Project identity
 - Unified network site: the Netlify project `gasmp-network`
-- Repository: https://github.com/LSPTP-studio/GASMP-web
+- Repository: https://github.com/ndiregistrar1989-art/gasmp-web
 - Hosting target: Netlify, built from the `main` branch.
 - Arena backend: existing Cloudflare Pages Worker at `https://cf8e68b4.rank-gasmp.pages.dev`.
 - Arena database: existing Cloudflare D1 database `rank-gasmp-db` through the Worker binding.
