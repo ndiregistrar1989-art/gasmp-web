@@ -1,0 +1,54 @@
+name: Restore GASMP legacy website archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-legacy-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-gasmp-legacy-archive
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the new repository
+        uses: actions/checkout@v4
+
+      - name: Download and extract the archived website
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive_url="https://raw.githubusercontent.com/LSPTP-studio/GASMP-web/faab455518acb6ceed2348ce7d11fe262a256c6e/GASMP-Website-Repo.zip"
+          mkdir -p recovery/legacy
+          curl --fail --location --retry 3 --retry-delay 2 "$archive_url" --output /tmp/GASMP-Website-Repo.zip
+          unzip -q /tmp/GASMP-Website-Repo.zip -d recovery/legacy
+
+          restored_root="recovery/legacy/GASMP-Website-Repo"
+          test -f "$restored_root/index.html"
+          test -f "$restored_root/assets/catalog.json"
+          test -f "$restored_root/assets/tutorials/gasmp-join-guide.mp4"
+          test -f "$restored_root/source-data/itemsadder/cosmetics.yml"
+
+          echo "Restored $(find "$restored_root" -type f | wc -l | tr -d ' ') files."
+          du -sh "$restored_root"
+
+      - name: Commit restored source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery/legacy/GASMP-Website-Repo
+          if git diff --cached --quiet; then
+            echo "Legacy archive already restored; no commit needed."
+            exit 0
+          fi
+          git commit -m "Restore archived GASMP website assets"
+          git push origin HEAD:main
