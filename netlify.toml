@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "mkdir -p dist/assets && cp *.html site-v3.css site-v3.js _headers dist/ && cp -R recovery/legacy/GASMP-Website-Repo/assets/. dist/assets/ && cp assets/gasmp-hero.webp dist/assets/"
+  command = "mkdir -p dist/assets && cp *.html site-v3.css site-v3.js _headers dist/ && cp -R recovery/legacy/GASMP-Website-Repo/assets/. dist/assets/ && cp assets/gasmp-hero.webp assets/gasmp-market.webp dist/assets/"
   publish = "dist"
 
 [functions]
