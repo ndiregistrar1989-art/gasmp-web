@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1b"><meta name="description" content="Connect to the GASMP Java survival server.">
+<title>Play GASMP | GASMP Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site-v3.css">
+</head>
+<body data-page="play">
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="GASMP Home"><img src="/assets/gasmp-icon.png" alt=""><span><b>GASMP</b><small>MINECRAFT NETWORK</small></span></a>
+  <button class="mobile-nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+    <a data-page-link="home" href="/">Home</a><a data-page-link="play" href="/play">Play</a><a data-page-link="ranks" href="/ranks">Ranks</a><a data-page-link="store" href="/store">Store</a><a data-page-link="tutorial" href="/tutorial">Tutorials</a><a data-page-link="community" href="/community">Community</a><a data-page-link="staff" href="/staff">Staff</a>
+  </nav>
+  <div class="top-actions"><a class="profile-shortcut" href="/profile" id="profileShortcut" hidden>Profile</a><button class="btn btn-ghost btn-small" data-auth-open="login" id="loginButton">Sign in</button><button class="btn btn-primary btn-small" data-auth-open="register" id="signupButton">Sign up</button><a class="arena-shortcut" href="/arena">Arena ↗</a></div>
+</header>
+<main class="page-main"><section class="page-heading"><span class="section-eyebrow">01 / JOIN THE NETWORK</span><h1>GET IN THE<br><em>WORLD.</em></h1><p>One address. A whole world to build in. Follow the steps below and join the Java survival server.</p></section>
+<section class="play-layout"><div class="play-hero-image"><img src="/assets/gasmp-hero.webp" alt="Lantern-lit GASMP Minecraft portal plaza"><div class="image-caption">GASMP NETWORK / JAVA SURVIVAL</div></div><aside class="play-connect"><span class="section-eyebrow">SERVER ADDRESS</span><div class="ip-box"><strong>gasmp.srein.fun</strong><button data-copy-ip>Copy ↗</button></div><p>Open Minecraft Java Edition, select Multiplayer, and add GASMP using the address above.</p><a class="btn btn-primary" href="/tutorial">Watch the join tutorial ↗</a><a class="btn btn-glass" href="https://discord.gg/kENq5wwWjZ" target="_blank" rel="noopener">Need help? Discord</a></aside></section>
+<section class="steps-section"><div class="section-heading"><span class="section-eyebrow">QUICK START / 4 STEPS</span><h2>FROM TITLE SCREEN<br>TO <em>SPAWN.</em></h2></div><div class="steps-grid">
+  <article class="step-card"><b>01</b><h3>Launch Java Edition</h3><p>Open Minecraft Java Edition and choose Multiplayer.</p></article><article class="step-card"><b>02</b><h3>Add GASMP</h3><p>Choose Add Server. Name it GASMP Network.</p></article><article class="step-card"><b>03</b><h3>Enter the address</h3><p>Use <strong>gasmp.srein.fun</strong>, then press Done.</p></article><article class="step-card"><b>04</b><h3>Join the world</h3><p>Select GASMP in the server list and connect.</p></article>
+</div></section><section class="next-panel"><div><span class="section-eyebrow">READY FOR MORE?</span><h2>MEET THE <em>ARENA.</em></h2><p>Competitive matches, player profiles, seasonal ranks, leaderboards and community lobbies.</p></div><a class="btn btn-primary" href="/arena">Open GASMP Arena ↗</a></section></main>
+<footer class="site-footer">
+  <div class="footer-brand"><img src="/assets/gasmp-icon.png" alt=""><span><b>GASMP</b><small>YOUR WORLD. YOUR LEGACY.</small></span></div>
+  <p>Java survival · Competitive Arena · Community</p>
+  <div class="footer-links"><a href="/play">Play</a><a href="/ranks">Ranks</a><a href="/tutorial">Tutorials</a><a href="/community">Discord</a><a href="/staff">Staff</a></div>
+  <small class="footer-copy">© 2026 GASMP Network. Not affiliated with Mojang or Microsoft.</small>
+</footer>
+
+<div class="first-visit-shade" id="firstVisit" hidden>
+  <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-kicker">WELCOME TO THE NETWORK</div><button class="icon-close" id="tourClose" aria-label="Close tour">×</button>
+    <div class="tour-emblem">G</div><h2 id="tourTitle">WELCOME TO GASMP.</h2><p id="tourBody">A connected home for survival, competition, ranks, cosmetics and community.</p>
+    <div class="tour-progress" id="tourProgress"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tour-actions"><button class="btn btn-ghost" id="tourSkip">Explore on my own</button><button class="btn btn-primary" id="tourStart">Start guided tour + voice ↗</button></div>
+    <small class="tour-note">Voice narration starts only after you press Start. You can replay the guide from Tutorials.</small>
+  </section>
+</div>
+
+<dialog class="auth-dialog" id="authDialog">
+  <button class="icon-close" data-dialog-close="authDialog" aria-label="Close">×</button><div class="modal-kicker">GASMP PLAYER ACCOUNT</div>
+  <h2 id="authHeading">WELCOME BACK.</h2><p id="authDescription">Sign in to your existing GASMP Arena account.</p>
+  <div class="auth-tabs"><button type="button" data-auth-mode="login" class="active">Sign in</button><button type="button" data-auth-mode="register">Create account</button></div>
+  <form id="authForm">
+    <label id="loginField">Email or username<input id="authLogin" autocomplete="username" required></label>
+    <label id="emailField" hidden>Email address<input id="authEmail" type="email" autocomplete="email"></label>
+    <label id="usernameField" hidden>Username<input id="authUsername" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username"></label>
+    <label>Password<input id="authPassword" type="password" minlength="10" maxlength="256" autocomplete="current-password" required></label>
+    <div class="auth-message" id="authMessage" role="status"></div>
+    <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Sign in ↗</button>
+  </form>
+  <small class="auth-privacy">One account powers your Arena profile and progression. Never share your password.</small>
+</dialog>
+
+<button class="helper-launcher" id="helperOpen" type="button"><span class="helper-spark">✦</span><span>GASMP Helper</span><small>Ask anything</small></button>
+<aside class="helper-panel" id="helperPanel" aria-hidden="true">
+  <div class="helper-heading"><span class="helper-spark">✦</span><div><b>GASMP HELPER</b><small id="helperMode">Instant guide answers</small></div><button id="helperClose" aria-label="Close helper">×</button></div>
+  <div class="helper-messages" id="helperMessages" aria-live="polite"><div class="chat-bubble bot">Hey! I'm the GASMP Helper. Ask about joining, ranks, accounts, the Store, tutorials or staff.</div></div>
+  <div class="helper-suggestions"><button data-helper="How do I join GASMP?">Join server</button><button data-helper="How do Arena ranks work?">Ranks</button><button data-helper="How do I create an account?">Accounts</button></div>
+  <form class="helper-input" id="helperForm"><input id="helperQuestion" maxlength="600" placeholder="Ask a GASMP question…" aria-label="Ask a GASMP question"><button type="submit" aria-label="Send message">➤</button></form>
+  <small class="helper-disclaimer">For account-specific support, contact official Discord.</small>
+</aside>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle interface sounds" title="Interface sounds">♫</button>
+<script src="/site-v3.js" defer></script>
+</body></html>
