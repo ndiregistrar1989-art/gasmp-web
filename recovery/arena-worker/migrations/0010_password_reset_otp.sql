@@ -15,3 +15,12 @@ CREATE TABLE IF NOT EXISTS password_reset_rate_limits (
   window_started_at INTEGER NOT NULL,
   count INTEGER NOT NULL DEFAULT 0
 );
+
+-- Staff account suspension state. ACTIVE rows are retained for auditability.
+CREATE TABLE IF NOT EXISTS user_account_controls (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE','SUSPENDED')),
+  reason TEXT NOT NULL DEFAULT '',
+  updated_by TEXT REFERENCES users(id),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
