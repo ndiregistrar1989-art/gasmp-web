@@ -1,0 +1,33 @@
+# GASMP Arena recovery package
+
+This folder contains the recovered Arena Cloudflare Worker source from the original `LSPTP-studio/rank` repository, placed in the accessible `ndiregistrar1989-art/gasmp-web` repository.
+
+## What's included
+
+- `_worker.js`: original Arena Worker with a password-reset flow added.
+- `migrations/0010_password_reset_otp.sql`: additive D1 migration for one-time reset codes and rate limits.
+
+## Password reset flow
+
+1. The login screen includes **Forgot your password?**
+2. A user enters their registered email.
+3. The Worker creates a cryptographically random six-digit OTP and sends it through Resend.
+4. The OTP expires after 10 minutes, permits at most five verification attempts, and is single-use.
+5. The new password is hashed with the existing Arena PBKDF2 password function.
+6. All sessions for that user are invalidated after a successful reset.
+
+The endpoint returns a generic message for unknown email addresses. OTP hashes are HMAC-SHA-256 keyed with the Resend API key, so the reset code is not stored in plaintext. Request throttles are 3 per hour per email and 10 per hour per source IP.
+
+## Required Cloudflare configuration
+
+Before enabling the new Worker build, configure these secrets on the **rank-gasmp Cloudflare Pages production environment**:
+
+- `RESEND_API_KEY`: the Resend API key (never commit it or paste it into chat).
+
+The sender is `GASMP <no-reply@mail.gasmp.srein.fun>`. The Resend domain must show **Verified** before production email delivery will work.
+
+## Deployment safety
+
+This is a recovered source package, not a live deployment. The original `rank-gasmp` Pages Worker and D1 database are still the production backend. Apply `migrations/0010_password_reset_otp.sql` to the existing `rank-gasmp-db` database before deploying this Worker version. Do not run this migration against the unrelated `gasmp-community` database.
+
+Deploy only after the Resend sender domain is verified and `RESEND_API_KEY` is set. Test with a dedicated test account: request code, verify invalid/expired/used codes fail, reset password, confirm old sessions are rejected, and confirm rank/MMR/stars/points/matches are unchanged.
