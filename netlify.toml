@@ -11,13 +11,13 @@
 # Preserve the existing Cloudflare Arena Worker and D1-backed account system.
 [[redirects]]
   from = "/api/*"
-  to = "https://cf8e68b4.rank-gasmp.pages.dev/api/:splat"
+  to = "https://65b05146.rank-gasmp.pages.dev/api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/overlay/*"
-  to = "https://cf8e68b4.rank-gasmp.pages.dev/overlay/:splat"
+  to = "https://65b05146.rank-gasmp.pages.dev/overlay/:splat"
   status = 200
   force = true
 
