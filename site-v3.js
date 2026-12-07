@@ -116,7 +116,7 @@ async function askHelper(q){
  q=String(q||'').trim();if(!q)return;chat(q,'user');question.value='';const known=quickAnswer(q),send=$('button[type=submit]',helperForm);send.disabled=true;
  const waiting=chat(known||'Thinking…','bot');
  if(known){send.disabled=false;messages.scrollTop=messages.scrollHeight;return;}
- try{const r=await fetch('/.netlify/functions/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:[{role:'user',content:q}]})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Helper unavailable.');waiting.textContent=data.answer||'I could not find a verified answer. Contact staff in official Discord.';$('#helperMode').textContent=data.mode==='ai'?'AI connected · GASMP-aware answers':'Guide mode · Instant answers';}
+ try{const r=await fetch('/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:[{role:'user',content:q}]})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Helper unavailable.');waiting.textContent=data.answer||'I could not find a verified answer. Contact staff in official Discord.';$('#helperMode').textContent=data.mode==='ai'?'AI connected · GASMP-aware answers':'Guide mode · Instant answers';}
  catch(_){waiting.textContent='I could not reach the guide service right now. Try again or contact staff at discord.gg/kENq5wwWjZ.';}
  finally{send.disabled=false;messages.scrollTop=messages.scrollHeight;}
 }
