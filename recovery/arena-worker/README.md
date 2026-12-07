@@ -34,3 +34,11 @@ The sender is `GASMP <no-reply@mail.gasmp.srein.fun>`. The Resend domain must sh
 This is a recovered source package, not a live deployment. The original `rank-gasmp` Pages Worker and D1 database are still the production backend. Apply `migrations/0010_password_reset_otp.sql` to the existing `rank-gasmp-db` database before deploying this Worker version. Do not run this migration against the unrelated `gasmp-community` database.
 
 Deploy only after the Resend sender domain is verified and `RESEND_API_KEY` is set. Test with a dedicated test account: request code, verify invalid/expired/used codes fail, reset password, confirm old sessions are rejected, edit a test account's username/email, suspend it, confirm login is blocked, restore it, and confirm rank/MMR/stars/points/matches are unchanged.
+
+
+## Activation status (2026-12-07)
+
+- Production Pages deployment: `65b05146-20ef-42d8-b19c-f4fad4e3e459` (`https://65b05146.rank-gasmp.pages.dev`), deployment stage reported `success`.
+- The live `rank-gasmp-db` database has the three additive tables from migration 0010.
+- Netlify proxy source files now target this deployment URL. The Netlify account skipped the automatic deploy because its account credit usage was exceeded, so the unified Netlify site has not picked up those proxy changes yet.
+- Production Pages environment currently has no `RESEND_API_KEY`; password-reset email delivery remains disabled until a Resend API key is added and `mail.gasmp.srein.fun` is verified.
