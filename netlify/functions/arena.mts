@@ -1,4 +1,4 @@
-const UPSTREAM = "https://cf8e68b4.rank-gasmp.pages.dev";
+const UPSTREAM = "https://65b05146.rank-gasmp.pages.dev";
 
 const ARENA_THEME = String.raw`
 :root{
