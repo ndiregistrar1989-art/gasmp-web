@@ -59,6 +59,11 @@ export default {
     const incoming = new URL(request.url);
     const path = incoming.pathname;
     try {
+      // Ensure the Pages apex always resolves the published homepage asset.
+      if ((path === "/" || path === "/index.html") && request.method === "GET") {
+        const homepage = new Request(new URL("/index.html" + incoming.search, request.url), request);
+        return await env.ASSETS.fetch(homepage);
+      }
       if (path === "/assistant" && request.method === "POST") {
         let payload;
         try { payload = await request.json(); } catch { return json({error:"Send a question in JSON."},400); }
