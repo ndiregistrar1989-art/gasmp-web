@@ -1,0 +1,17 @@
+-- GASMP Arena password reset OTPs. Safe additive migration; existing player data is untouched.
+CREATE TABLE IF NOT EXISTS password_reset_codes (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  code_hash TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts BETWEEN 0 AND 5),
+  created_at INTEGER NOT NULL,
+  consumed_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS password_reset_user_idx
+  ON password_reset_codes(user_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS password_reset_rate_limits (
+  key TEXT PRIMARY KEY,
+  window_started_at INTEGER NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0
+);
