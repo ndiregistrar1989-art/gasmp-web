@@ -78,6 +78,19 @@ export default {
         return await proxyRequest(request, destination, true);
       }
 
+      if (path.startsWith("/assets/tutorials/")) {
+        const fileName = path.slice("/assets/tutorials/".length);
+        const allowed = new Set(["gasmp-join-guide.mp4", "gasmp-skin-guide.mp4"]);
+        if (!allowed.has(fileName)) return new Response("Not found", {status:404});
+        const mediaUrl = "https://raw.githubusercontent.com/ndiregistrar1989-art/gasmp-web/main/recovery/legacy/GASMP-Website-Repo/assets/tutorials/" + fileName;
+        const mediaHeaders = new Headers(request.headers);
+        mediaHeaders.delete("host");
+        const media = await fetch(new Request(mediaUrl, {method:request.method, headers:mediaHeaders, redirect:"follow"}));
+        const outHeaders = new Headers(media.headers);
+        outHeaders.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+        return new Response(media.body, {status:media.status, statusText:media.statusText, headers:outHeaders});
+      }
+
       const cleanPages = {
         "/play":"/play.html",
         "/ranks":"/ranks.html",
