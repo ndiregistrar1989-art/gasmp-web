@@ -4,7 +4,7 @@ const H=async x=>hex(await crypto.subtle.digest("SHA-256",te.encode(x))),R=()=>h
 const P=async(p,s)=>{let k=await crypto.subtle.importKey("raw",te.encode(p),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:te.encode(s),iterations:100000,hash:"SHA-256"},k,256));};
 const token=r=>{const part=(r.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("gasmp_session="));return part?part.slice("gasmp_session=".length):"";};
 const sessionCookie=(r,value,maxAge=2592000)=>{const expires=new Date(Date.now()+maxAge*1000).toUTCString(),secure=new URL(r.url).protocol==="https:"?"; Secure":"";return "gasmp_session="+value+"; Path=/; HttpOnly; SameSite=Lax; Max-Age="+maxAge+"; Expires="+expires+secure;};
-async function me(r,e){let t=token(r);if(!t)return null;let user=await e.DB.prepare("SELECT u.id,u.email,u.username,u.minecraft_name,u.role,u.points,u.mmr,u.career_stars,u.wins,u.losses,u.points,u.mmr,p.display_name,p.avatar_url,p.bio,p.accent,p.discord_tag,p.age_range,p.gender,p.region,p.main_class,p.player_tag,p.server_name,p.onboarding_complete FROM sessions s JOIN users u ON u.id=s.user_id LEFT JOIN profiles p ON p.user_id=u.id WHERE s.token_hash=? AND s.expires_at>?").bind(await H(t),Math.floor(Date.now()/1000)).first();if(user&&await e.DB.prepare("SELECT 1 FROM developer_accounts WHERE user_id=?").bind(user.id).first())user.role="developer";return user;}
+async function me(r,e){let t=token(r);if(!t)return null;let user=await e.DB.prepare("SELECT u.id,u.email,u.username,u.minecraft_name,u.role,u.points,u.mmr,u.career_stars,u.wins,u.losses,u.points,u.mmr,p.display_name,p.avatar_url,p.bio,p.accent,p.discord_tag,p.age_range,p.gender,p.region,p.main_class,p.player_tag,p.server_name,p.onboarding_complete FROM sessions s JOIN users u ON u.id=s.user_id LEFT JOIN profiles p ON p.user_id=u.id LEFT JOIN user_account_controls ac ON ac.user_id=u.id WHERE s.token_hash=? AND s.expires_at>? AND COALESCE(ac.status,'ACTIVE')='ACTIVE'").bind(await H(t),Math.floor(Date.now()/1000)).first();if(user&&await e.DB.prepare("SELECT 1 FROM developer_accounts WHERE user_id=?").bind(user.id).first())user.role="developer";return user;}
 async function rotateSeason(e){
 let active=await e.DB.prepare("SELECT * FROM seasons WHERE status='ACTIVE' LIMIT 1").first();
 if(!active||Date.parse(active.ends_at)>Date.now())return active;
@@ -219,7 +219,7 @@ if(p==="/api/login"&&m==="POST"){
   const x=await b(),login=V(x.login,160),password=String(x.password||"");
   if(!login||!password)return J({error:"Enter your email or username and password."},400);
   if(password.length>256)return J({error:"Incorrect login or password."},401);
-  const user=await e.DB.prepare("SELECT id,email,username,password_hash,salt FROM users WHERE email=? COLLATE NOCASE OR username=? COLLATE NOCASE").bind(login,login).first();
+  const user=await e.DB.prepare("SELECT id,email,username,password_hash,salt FROM users WHERE (email=? COLLATE NOCASE OR username=? COLLATE NOCASE) AND NOT EXISTS (SELECT 1 FROM user_account_controls ac WHERE ac.user_id=users.id AND ac.status='SUSPENDED')").bind(login,login).first();
   if(!user)return J({error:"Incorrect login or password."},401);
   if(await P(password,user.salt)!==user.password_hash)return J({error:"Incorrect login or password."},401);
   const session=R(),expires=Math.floor(Date.now()/1000)+2592000;
@@ -364,9 +364,46 @@ if(p==="/api/staff/users/search"&&m==="GET"){
  const term=V(new URL(r.url).searchParams.get("q"),48);
  if(term.length<2)return J({error:"Enter at least 2 characters to search."},400);
  const pattern="%"+term+"%";
- const rows=await e.DB.prepare("SELECT u.id,u.username,CASE WHEN EXISTS(SELECT 1 FROM developer_accounts d WHERE d.user_id=u.id) THEN 'developer' ELSE u.role END role,u.mmr,u.career_stars,u.wins,u.losses,p.display_name,p.avatar_url,p.visibility,u.points,t.code rank_code,t.label rank,pr.stars FROM users u LEFT JOIN profiles p ON p.user_id=u.id LEFT JOIN player_ranks pr ON pr.user_id=u.id LEFT JOIN rank_tiers t ON t.id=pr.tier_id WHERE u.username LIKE ? COLLATE NOCASE OR p.display_name LIKE ? COLLATE NOCASE OR u.minecraft_name LIKE ? COLLATE NOCASE ORDER BY CASE WHEN u.username=? COLLATE NOCASE THEN 0 ELSE 1 END,u.username LIMIT 15").bind(pattern,pattern,pattern,term).all();
+ const rows=await e.DB.prepare("SELECT u.id,u.email,u.username,COALESCE(ac.status,'ACTIVE') account_status,CASE WHEN EXISTS(SELECT 1 FROM developer_accounts d WHERE d.user_id=u.id) THEN 'developer' ELSE u.role END role,u.mmr,u.career_stars,u.wins,u.losses,p.display_name,p.avatar_url,p.visibility,u.points,t.code rank_code,t.label rank,pr.stars FROM users u LEFT JOIN profiles p ON p.user_id=u.id LEFT JOIN user_account_controls ac ON ac.user_id=u.id LEFT JOIN player_ranks pr ON pr.user_id=u.id LEFT JOIN rank_tiers t ON t.id=pr.tier_id WHERE u.username LIKE ? COLLATE NOCASE OR p.display_name LIKE ? COLLATE NOCASE OR u.minecraft_name LIKE ? COLLATE NOCASE ORDER BY CASE WHEN u.username=? COLLATE NOCASE THEN 0 ELSE 1 END,u.username LIMIT 15").bind(pattern,pattern,pattern,term).all();
  return J({users:rows.results||[]});
 }
+
+let staffAccount=p.match(/^\/api\/staff\/users\/([a-f0-9-]+)\/account$/);
+if(staffAccount&&m==="POST"){
+ if(!canManagePlayers)return J({error:"Owner, admin or developer permission required."},403);
+ const x=await b(),target=await e.DB.prepare("SELECT id,username,email,role FROM users WHERE id=?").bind(staffAccount[1]).first();
+ if(!target)return J({error:"Player not found."},404);
+ const isDeveloper=!!await e.DB.prepare("SELECT 1 FROM developer_accounts WHERE user_id=?").bind(target.id).first();
+ if(target.role==="owner")return J({error:"The owner account is protected."},403);
+ if((target.role==="admin"||isDeveloper)&&u.role!=="owner")return J({error:"Only the owner can edit staff accounts."},403);
+ const username=V(x.username,24),email=V(x.email,160).toLowerCase();
+ if(!/^[A-Za-z0-9_]{3,24}$/.test(username))return J({error:"Username must be 3–24 letters, numbers or underscores."},400);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return J({error:"Enter a valid email address."},400);
+ const duplicate=await e.DB.prepare("SELECT id FROM users WHERE id<>? AND (username=? COLLATE NOCASE OR email=? COLLATE NOCASE)").bind(target.id,username,email).first();
+ if(duplicate)return J({error:"That username or email is already in use."},409);
+ await e.DB.batch([
+  e.DB.prepare("UPDATE users SET username=?,email=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(username,email,target.id),
+  e.DB.prepare("UPDATE profiles SET display_name=? WHERE user_id=? AND display_name=?").bind(username,target.id,target.username),
+  e.DB.prepare("INSERT INTO audit_log(id,actor_id,action,target_type,target_id,detail) VALUES(?,?,'STAFF_ACCOUNT_UPDATE','user',?,?)").bind(id(),u.id,target.id,"Updated account details for @"+target.username)
+ ]);
+ return J({ok:true,id:target.id,username,email});
+}
+let staffStatus=p.match(/^\/api\/staff\/users\/([a-f0-9-]+)\/status$/);
+if(staffStatus&&m==="POST"){
+ if(!canManagePlayers)return J({error:"Owner, admin or developer permission required."},403);
+ const x=await b(),target=await e.DB.prepare("SELECT u.id,u.username,u.role,EXISTS(SELECT 1 FROM developer_accounts d WHERE d.user_id=u.id) is_developer FROM users u WHERE u.id=?").bind(staffStatus[1]).first();
+ if(!target)return J({error:"Player not found."},404);
+ if(target.role==="owner")return J({error:"The owner account is protected."},403);
+ if((target.role==="admin"||target.is_developer)&&u.role!=="owner")return J({error:"Only the owner can change staff account access."},403);
+ const status=x.suspended===true?"SUSPENDED":"ACTIVE",reason=V(x.reason,240);
+ await e.DB.batch([
+  e.DB.prepare("INSERT INTO user_account_controls(user_id,status,reason,updated_by,updated_at) VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO UPDATE SET status=excluded.status,reason=excluded.reason,updated_by=excluded.updated_by,updated_at=CURRENT_TIMESTAMP").bind(target.id,status,reason,u.id),
+  ...(status==="SUSPENDED"?[e.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(target.id)]:[]),
+  e.DB.prepare("INSERT INTO audit_log(id,actor_id,action,target_type,target_id,detail) VALUES(?,?,?,?,?,?)").bind(id(),u.id,status==="SUSPENDED"?"STAFF_ACCOUNT_SUSPEND":"STAFF_ACCOUNT_RESTORE","user",target.id,(status==="SUSPENDED"?"Suspended ":"Restored ")+ "@"+target.username+(reason?" · "+reason:""))
+ ]);
+ return J({ok:true,username:target.username,status});
+}
+
 let staffRank=p.match(/^\/api\/staff\/users\/([a-f0-9-]+)\/rank$/);
 if(staffRank&&m==="POST"){
  if(!canManagePlayers)return J({error:"Owner, admin or developer permission required."},403);
@@ -959,7 +996,7 @@ function staffTab(name){
 async function staff(){
  const rankOptions=(tiers||[]).map(t=>"<option value='"+esc(t.code)+"'>"+esc(t.label)+"</option>").join("");
  const canManage=["owner","admin","developer"].includes(me.role);
- const management=canManage?"<div class='staff-user-tools'><div class='staff-search-row'><input id='staffUserSearch' placeholder='Search username, display name or Minecraft IGN' maxlength='48'><button class='primary' onclick='searchManagedUsers()'>Search players</button></div><div id='staffUserResults' class='staff-results'>Search for a player to manage their account.</div><section id='staffUserControls' class='staff-selected hidden'><div class='staff-selected-head'><div><span class='eyebrow'>SELECTED PLAYER</span><h3 id='staffTargetName'>Player</h3><p id='staffTargetStats' class='muted small'></p></div><span class='pill'>MANAGEMENT</span></div><div class='staff-control-grid'><div><label>Competitive rank<select id='staffTier'>"+rankOptions+"</select></label><button class='primary' onclick='grantManagedRank()'>Apply rank</button></div><div><label>Grant stars<input id='staffStarAmount' type='number' min='1' max='10000' value='1'></label><button class='primary' onclick='grantManagedStars()'>Grant stars</button></div><div><label>Points adjustment (+ / -)<input id='staffPointDelta' type='number' min='-100000' max='100000' value='100'></label><button onclick='adjustManagedPoints()'>Apply points</button></div><div><label>Set MMR<input id='staffMmrInput' type='number' min='0' max='5000' value='1000'></label><button onclick='setManagedMmr()'>Set MMR</button></div><div><label>Profile visibility<select id='staffVisibility'><option value='PUBLIC'>Public</option><option value='PRIVATE'>Private</option></select></label><button onclick='setManagedVisibility()'>Update visibility</button></div>"+(me.role==="owner"?"<div class='danger-zone'><label>Permanent account action</label><button class='danger-btn' onclick='deleteManagedUser()'>Delete player account</button><small>This permanently removes the player's account and linked records. Owner accounts are protected.</small></div>":"")+"</div></section></div>":"<p class='muted'>Player management is limited to Owner, Admin and Developer roles.</p>";
+ const management=canManage?"<div class='staff-user-tools'><div class='staff-search-row'><input id='staffUserSearch' placeholder='Search username, display name or Minecraft IGN' maxlength='48'><button class='primary' onclick='searchManagedUsers()'>Search players</button></div><div id='staffUserResults' class='staff-results'>Search for a player to manage their account.</div><section id='staffUserControls' class='staff-selected hidden'><div class='staff-selected-head'><div><span class='eyebrow'>SELECTED PLAYER</span><h3 id='staffTargetName'>Player</h3><p id='staffTargetStats' class='muted small'></p></div><span class='pill'>MANAGEMENT</span></div><div class='staff-control-grid'><div><label>Competitive rank<select id='staffTier'>"+rankOptions+"</select></label><button class='primary' onclick='grantManagedRank()'>Apply rank</button></div><div><label>Grant stars<input id='staffStarAmount' type='number' min='1' max='10000' value='1'></label><button class='primary' onclick='grantManagedStars()'>Grant stars</button></div><div><label>Points adjustment (+ / -)<input id='staffPointDelta' type='number' min='-100000' max='100000' value='100'></label><button onclick='adjustManagedPoints()'>Apply points</button></div><div><label>Set MMR<input id='staffMmrInput' type='number' min='0' max='5000' value='1000'></label><button onclick='setManagedMmr()'>Set MMR</button></div><div><label>Profile visibility<select id='staffVisibility'><option value='PUBLIC'>Public</option><option value='PRIVATE'>Private</option></select></label><button onclick='setManagedVisibility()'>Update visibility</button></div><div><label>Username<input id='staffUsernameInput' maxlength='24' autocomplete='off'></label><label>Email<input id='staffEmailInput' type='email' maxlength='160' autocomplete='off'></label><button class='primary' onclick='saveManagedAccount()'>Save account details</button></div><div><label>Account access</label><p id='staffAccountStatus' class='muted small'>ACTIVE</p><button id='staffStatusButton' class='danger-btn' onclick='toggleManagedStatus()'>Suspend account</button></div>"+(me.role==="owner"?"<div class='danger-zone'><label>Permanent account action</label><button class='danger-btn' onclick='deleteManagedUser()'>Delete player account</button><small>This permanently removes the player's account and linked records. Owner accounts are protected.</small></div>":"")+"</div></section></div>":"<p class='muted'>Player management is limited to Owner, Admin and Developer roles.</p>";
  $("#app").innerHTML=hero("Staff operations center.","Review competitive activity, moderate the community, manage players and maintain the Arena.")+
  "<section class='staff-overview' data-staff-panel='overview'><div class='staff-metric-grid' id='staffMetricGrid'><div class='metric-card'><span class='metric-label'>PLAYERS</span><strong>—</strong></div><div class='metric-card'><span class='metric-label'>MATCHES VERIFIED</span><strong>—</strong></div><div class='metric-card'><span class='metric-label'>PENDING REVIEWS</span><strong>—</strong></div><div class='metric-card'><span class='metric-label'>OPEN REPORTS</span><strong>—</strong></div></div><div class='staff-split'><section class='card'><div class='section-heading'><div><span class='eyebrow'>ACTION CENTER</span><h2>Needs attention</h2></div><button data-staff-tab='reviews' onclick='staffTab(this.dataset.staffTab)'>Open queue ↗</button></div><div id='staffAttention' class='attention-list'>Loading staff activity…</div></section><section class='card'><div class='section-heading'><div><span class='eyebrow'>RECENT ADMIN ACTIONS</span><h2>Audit trail</h2></div><button data-staff-tab='operations' onclick='staffTab(this.dataset.staffTab)'>Operations ↗</button></div><div id='staffAuditLog'>Loading audit log…</div></section></div></section>"+
  "<nav class='staff-tabs'><button class='active' data-staff-tab='overview' onclick='staffTab(this.dataset.staffTab)'>Overview</button><button data-staff-tab='reviews' onclick='staffTab(this.dataset.staffTab)'>Review queues</button>"+(canManage?"<button data-staff-tab='players' onclick='staffTab(this.dataset.staffTab)'>Player management</button>":"")+"<button data-staff-tab='economy' onclick='staffTab(this.dataset.staffTab)'>Economy & store</button><button data-staff-tab='operations' onclick='staffTab(this.dataset.staffTab)'>Operations</button></nav>"+
@@ -993,17 +1030,36 @@ async function searchManagedUsers(){
  try{
   const x=await req("/staff/users/search?q="+encodeURIComponent(query));
   if(pg!=="staff"||!document.querySelector("#staffUserResults"))return;
-  $("#staffUserResults").innerHTML=(x.users||[]).map(p=>"<div class='item'><span style='display:flex;align-items:center;gap:10px'>"+(p.avatar_url?"<span class='avatar' style='width:32px;height:32px;flex-basis:32px'><img src='"+esc(p.avatar_url)+"' alt=''></span>":"")+"<span><b>"+esc(p.display_name||p.username)+"</b><br><span class='muted small'>@"+esc(p.username)+" · "+esc(p.rank||"Unranked")+" · "+Number(p.stars||0)+" ★ · "+Number(p.career_stars||0)+" career stars · "+Number(p.points||0)+" pts · "+Number(p.mmr||1000)+" MMR · "+esc(p.role)+"</span></span></span><button data-id='"+esc(p.id)+"' data-username='"+esc(p.username)+"' data-rank='"+esc(p.rank_code||"UNRANKED")+"' data-stars='"+Number(p.stars||0)+"' data-career='"+Number(p.career_stars||0)+"' data-points='"+Number(p.points||0)+"' data-mmr='"+Number(p.mmr||1000)+"' data-visibility='"+esc(p.visibility||"PUBLIC")+"' onclick='selectManagedUser(this)'>Manage</button></div>").join("")||"<p class='muted small'>No matching players.</p>";
+  $("#staffUserResults").innerHTML=(x.users||[]).map(p=>"<div class='item'><span style='display:flex;align-items:center;gap:10px'>"+(p.avatar_url?"<span class='avatar' style='width:32px;height:32px;flex-basis:32px'><img src='"+esc(p.avatar_url)+"' alt=''></span>":"")+"<span><b>"+esc(p.display_name||p.username)+"</b><br><span class='muted small'>@"+esc(p.username)+" · "+esc(p.rank||"Unranked")+" · "+Number(p.stars||0)+" ★ · "+Number(p.career_stars||0)+" career stars · "+Number(p.points||0)+" pts · "+Number(p.mmr||1000)+" MMR · "+esc(p.role)+"</span></span></span><button data-id='"+esc(p.id)+"' data-username='"+esc(p.username)+"' data-email='"+esc(p.email||"")+"' data-status='"+esc(p.account_status||"ACTIVE")+"' data-rank='"+esc(p.rank_code||"UNRANKED")+"' data-stars='"+Number(p.stars||0)+"' data-career='"+Number(p.career_stars||0)+"' data-points='"+Number(p.points||0)+"' data-mmr='"+Number(p.mmr||1000)+"' data-visibility='"+esc(p.visibility||"PUBLIC")+"' onclick='selectManagedUser(this)'>Manage</button></div>").join("")||"<p class='muted small'>No matching players.</p>";
   if(previouslySelected){const selected=[...document.querySelectorAll("#staffUserResults button[data-id]")].find(el=>el.dataset.id===previouslySelected);if(selected)selectManagedUser(selected);}
  }catch(e){if(pg==="staff")say(e.message)}
 }
 function selectManagedUser(button){
- selectedStaffUser={id:button.dataset.id,username:button.dataset.username};
- $("#staffTargetName").textContent="@"+selectedStaffUser.username;
+ selectedStaffUser={id:button.dataset.id,username:button.dataset.username,email:button.dataset.email||"",status:button.dataset.status||"ACTIVE"};
+ $("#staffTargetName").textContent="@"+selectedStaffUser.username;$("#staffUsernameInput").value=selectedStaffUser.username;$("#staffEmailInput").value=selectedStaffUser.email;$("#staffAccountStatus").textContent=selectedStaffUser.status;$("#staffStatusButton").textContent=selectedStaffUser.status==="SUSPENDED"?"Restore account":"Suspend account";
  $("#staffTargetStats").textContent="Rank "+(button.dataset.rank||"UNRANKED")+" · "+(button.dataset.stars||"0")+" stars · "+(button.dataset.career||"0")+" career stars · "+(button.dataset.points||"0")+" points · "+(button.dataset.mmr||"1000")+" MMR";
  $("#staffTier").value=button.dataset.rank||"UNRANKED";
  $("#staffPointDelta").value=100;$("#staffMmrInput").value=button.dataset.mmr||1000;$("#staffVisibility").value=button.dataset.visibility||"PUBLIC";
  $("#staffUserControls").classList.remove("hidden");
+}
+
+
+async function saveManagedAccount(){
+ if(!selectedStaffUser)return;
+ const username=$("#staffUsernameInput").value.trim(),email=$("#staffEmailInput").value.trim();
+ if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){say("Username must be 3–24 letters, numbers or underscores.");return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("Enter a valid email address.");return;}
+ try{const x=await req("/staff/users/"+encodeURIComponent(selectedStaffUser.id)+"/account","POST",{username,email});say("Account details updated for @"+x.username+".");await searchManagedUsers();}
+ catch(e){say(e.message)}
+}
+async function toggleManagedStatus(){
+ if(!selectedStaffUser)return;
+ const suspend=selectedStaffUser.status!=="SUSPENDED";
+ const reason=suspend?(prompt("Reason for suspension (optional):","")||""):"";
+ if(suspend&&!confirm("Suspend @"+selectedStaffUser.username+"? Their active sessions will be revoked."))return;
+ if(!suspend&&!confirm("Restore @"+selectedStaffUser.username+"?"))return;
+ try{const x=await req("/staff/users/"+encodeURIComponent(selectedStaffUser.id)+"/status","POST",{suspended:suspend,reason});say("@"+x.username+" account "+(suspend?"suspended.":"restored."));await searchManagedUsers();}
+ catch(e){say(e.message)}
 }
 
 async function adjustManagedPoints(){
