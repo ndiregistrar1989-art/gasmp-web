@@ -1,7 +1,13 @@
 {
   "version": 1,
   "include": [
-    "/api/*"
+    "/api/*",
+    "/api",
+    "/overlay/*",
+    "/arena",
+    "/arena/*",
+    "/.netlify/functions/assistant",
+    "/assets/*"
   ],
   "exclude": []
 }
