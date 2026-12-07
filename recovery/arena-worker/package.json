@@ -1,0 +1,8 @@
+{
+  "name": "gasmp-arena-worker-recovery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check _worker.js"
+  }
+}
