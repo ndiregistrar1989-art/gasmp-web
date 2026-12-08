@@ -1,0 +1,58 @@
+name: Package GASMP Cloudflare Pages Upload
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/package-pages.yml"
+      - "*.html"
+      - "site-v3.css"
+      - "site-v3.js"
+      - "_worker.js"
+      - "_routes.json"
+      - "_headers"
+      - "assets/**"
+      - "recovery/legacy/GASMP-Website-Repo/assets/**"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GASMP website
+        uses: actions/checkout@v4
+
+      - name: Assemble Cloudflare Pages output
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p GASMP-Cloudflare-Pages/dist/assets
+          cp ./*.html site-v3.css site-v3.js _headers _worker.js _routes.json GASMP-Cloudflare-Pages/dist/
+          cp -R recovery/legacy/GASMP-Website-Repo/assets/. GASMP-Cloudflare-Pages/dist/assets/
+          cp assets/gasmp-hero.webp assets/gasmp-market.webp GASMP-Cloudflare-Pages/dist/assets/
+          cat > GASMP-Cloudflare-Pages/UPLOAD-README.txt <<'EOF'
+          GASMP NETWORK — CLOUDFLARE PAGES DIRECT UPLOAD
+
+          Upload the contents of the dist folder as the Pages build output.
+
+          IMPORTANT:
+          - Keep _worker.js, _routes.json, and _headers at the root of dist.
+          - The Worker sends /arena, /api, and /overlay requests to the existing
+            rank-gasmp.pages.dev backend.
+          - Do not delete the existing rank-gasmp Pages project or its D1 database.
+          - No Cloudflare API tokens, database credentials, or Discord sync secrets
+            are included in this ZIP.
+          - Keep the Pages project name as store-gasmp when uploading.
+          EOF
+          cd GASMP-Cloudflare-Pages
+          zip -qr ../GASMP-Cloudflare-Pages.zip dist UPLOAD-README.txt
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GASMP-Cloudflare-Pages
+          path: GASMP-Cloudflare-Pages.zip
+          if-no-files-found: error
+          retention-days: 7
